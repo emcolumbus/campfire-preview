@@ -1,0 +1,42 @@
+=== ESSAY ===
+Trail: Starting out (“How do I start my job on the right foot?”)
+Index: https://emcolumbus.github.io/campfire-preview/kit.txt
+
+### Establishing Trust
+When you feel confident that you can reveal your vulnerabilities to someone, you trust them.
+
+You trust them because they’ve proven to you that they will do what they say they will do.
+A failure of trust can be intentional (bad actor) or unintentional (noob)
+You build it by running tests. You open up to them, but just a little. Do they hang you out to dry? They open up to you. Do you make them pay?
+The variables of trust:
+
+- Proof.Trust is built through Proof. Every test you both pass is a point.
+
+- Pattern. One pass is a fluke. Two is a trend. Three is an emerging pattern.
+
+- History. As you collect it, the pattern gets clear: this is a person you can trust, or not.
+
+- One person. Trust is a two-way bond. It is built person by person, one at a time.
+
+- Payoff. When they trust you, they give you the benefit of the doubt. More trust = more influence.
+
+Never Forget: Trust is built slowly and lost quickly.
+Trust erosion occurs when the pattern of behavior shifts and that confidence that was built is lost. It can be lost gradually: Too many missed commitments. Or it can be lost in one swift betrayal.
+
+Triangle of Trust
+We've established that trust is a bond between two people. When you introduce a third person or more, the dynamics of trust get more complicated. For instance, let's take a group of three people, and consider the dynamics of trust between them.
+The triangle of trust describes the way that trust behaves amongst groups of three people as a function of the relative level of trust between each person.
+Say there are three people:
+
+- Adam,
+
+- Barbara, and
+
+- Charlie.
+
+Adam and Barbara have some level of trust established between them. Let’s say it’s 3 Out of 10.
+Barbara and Charlie have a different level of trust (7).
+And, Adam and Charlie do too (1).
+So, if Adam theoretically wants to tell Barbara something that he does not want to get to Charlie, what is going to influence whether that happens is the relative strength of the trust bond between Adam and Barbara (3) versus the bond between Barb and Charlie (7).
+If Barbara trusts Charlie more than Adam (She does), it is going to get back to Charlie.
+If Barbara trusts Adam more, it stays with Barbara.

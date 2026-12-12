@@ -1,0 +1,104 @@
+=== ESSAY ===
+Trail: Getting hired (“I’m job hunting.”)
+Index: https://emcolumbus.github.io/campfire-preview/kit.txt
+
+### First Interview
+You’ve made it this far. Now let’s conquer this milestone.
+Even the most qualified people don’t get through every interview.
+
+A rejection is not a failure. It is a setback, sure, but how do we get around setbacks? We adapt, we improvise and we overcome.
+After a setback too many people get discouraged and slow down their search. When you do this you are pulling yourself out of the game, not them. Do not pull yourself out of the game. Keep applying.
+At this stage of your journey, you are talking with someone for the first time who does the work you’re applying for.
+They are checking your understanding of the role, assessing your fit as best they can because if you’re hired there’s a good chance you’ll be on their team.
+Most first interviews are a combination of these components:
+1. Tell Me About Yourself. 45-60 seconds. Make a compelling case that the next logical step is this role. They’d be stupid not to hire you.
+2. Rapid Fire Questions. Quick questions. Short answers. They want basic expectations and that you are opting in.
+3. Behavioral Questions. Tell-me-about-a-situation-when. Have 3-4 core stories you can shape to the question.
+4. Probing Questions. Messy hypotheticals. Off script. Quality of thinking, not “I’ll just get it done.”
+5. Time for Questions. About the work. Not travel. Not perks. Prep 10-15 minutes and callback questions from earlier in the conversation.
+You want their summary of the interview to be: this person knows a lot about the role, is a great communicator and is high attitude and has a demonstrated strong work ethic. 5/5 I’m super confident they’ll fit right in.
+
+Interview Components
+
+Tell Me About Yourself
+Almost every interview has this question. So it is worth spending your time being prepared. Being prepared kills nerves, and if you knock it out of the park, it sets you up for success for the rest of the interview ( good first impression, gives you confidence, e.g.).
+The Unprepared fall into the trap of narrating their life. School, first role, next role. And while this isn't bad — it is the most immediately accessible story so it signals that you are unprepared, plus it doesn't make a compelling case for why you're a good fit for the role.
+A tight minute
+A tight minute beats a longer, looser one because every extra second dilutes the case.
+
+- High information density
+
+- Proves you’ve prepared
+
+- Keeps you from rambling
+
+What to include
+1. Present. What you do now and for whom. What result you produced is more important than your title. What transferable skills do you use every day?
+Ex: “I de-escalated angry customers and kept them” (e.g. in retail). Demonstrates client management skill.
+2. Proof. One result that matches the posting and demonstrates one of those transferable skills. If you can quantify it, do it.
+3. Why this role? I have the skills and it presents growth opportunities or new challenges. The pursuit of new challenges is always a good reason. Then stop.
+If a line does not help them imagine you in the job, it does not belong in the minute.
+
+Rapid Fire Questions
+Quick questions for the interviewer to assess the quality of your preparation.
+So these would be things like…
+
+- What made you apply?
+
+- Why are you interested in this industry?
+
+- Why are you interested in this role?
+
+- Why are you interested in this company?
+
+- Tell me what you know about the role.
+
+- Maybe setting some of the baseline parameters like, are you willing to travel up to X percent? That kind of stuff.
+
+Good answers are…
+Relevant. If you have specific knowledge to support why you think about it, just offer that up. You’re showcasing your depth of understanding.
+Day-to-day. This would be a good place to indicate that you have a sense of what the days are going to be like. If you know that the days are really variable, and you like that, then say that you like that.
+Specific. Someone who doesn’t know what they’re doing or what they’re talking about will get through the rapid fire questions very quickly, and that’s not a good thing.
+If they ask you a question and you give them a one-word answer, that is bad. There is a right and there is a wrong answer. The one word answer is closer to the wrong answer because it doesn’t show them any depth of thought.
+
+- Bad: saying what they don’t wanna hear.
+
+- Good: saying what you think they wanna hear in a word.
+
+- Great: laying it all out there, showcasing your understanding.
+
+This is where your knowledge of the company, industry, and role is going to be tested. Behavioral questions coming later where you showcase your transferrable skills.
+
+Behavioral Questions
+Next in front of you is tell-me-about-a-situation-when behavioral questions. They want to understand your transferrable skills.
+The STAR format is the framework for structuring your responses:
+Situation - We were dealing with x scenario.
+Task - x needed to be done.
+Action - I recognized that we had a, b, c options, determined b was the best one and proceeded to take the action.
+Result - The outcome was x.
+
+- Come prepared with 3-4 scenarios that can be adapted depending on the specific questions.
+
+- Describe your thinking and actions in terms of transferrable skills.
+
+- Take credit. Lots of “I” here and less “we.” They want to see the outcome of your judgement and actions, not someone else.
+
+Probing Questions
+If you've passed rapid fire and behavioral questions, then your interviewer may choose to probe deeper.
+These questions are less predictable. They dive into the details of the work. At this stage, they feel good about you. This is an opportunity to showcase what you really know. This phase often feels bumpy. You'll likely think you didn't do well, or you'll feel that you didn't do well. But bumpiness is a feature of a successful interview.
+I work in software consulting and project delivery. The types of questions I will ask would be things like: tell me what you know about project work. What's a common structure for a project? When it comes to software, what does SDLC mean? But the specifics of your interview will be based on the role you're applying for. To best prepare for these, you want to understand not the tasks of the role, but the outcomes of the role, and what the best practices are for achieving those outcomes. If you understand that and can articulate it, you will do well in this stage of the interview.
+
+Time for Questions
+The farther you get in the process, the more time you're going to have for questions. Use that time.
+Use your questions to do one of two things:
+
+- Fit. Better understand your fit within the organization.
+
+- Value. Demonstrate your value to the org.
+
+You want to shape your questions so that you're getting real substance from your interviewer. One way to steer away from one-word answers is to use questions that begin with how or what.
+In general, you want your questions to be a combination of questions you've prepared while leaving room for questions that are follow-ups from other things that have come up in the interview or things you wanna showcase.
+Bad canned questions show that you have put little thought into preparing your questions, or worse, they demonstrate your lack of research. For example, tell me about a day in the life is a bad canned question.
+Alternatively, a good canned question is one that is unknowable before you get into the interview — such as, in your opinion, what do you think sets apart the people who are successful here from the people who aren't?
+A few questions like that, or ones probing their experience at the company, and you'll quickly fill the time.
+Make sure the last thing they hear is you asking for the job.
