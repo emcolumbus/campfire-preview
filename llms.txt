@@ -5,3 +5,4 @@
 - [Kit: instructions + catalog of essay pages](https://emcolumbus.github.io/campfire-preview/kit.txt)
 - [Full kit: instructions + all essays in one file](https://emcolumbus.github.io/campfire-preview/kit-full.txt)
 - Trail packs (every essay on one trail): https://emcolumbus.github.io/campfire-preview/t/getting-hired.txt, https://emcolumbus.github.io/campfire-preview/t/starting-out.txt, https://emcolumbus.github.io/campfire-preview/t/growing.txt, https://emcolumbus.github.io/campfire-preview/t/frontier.txt
+- [Debrief instructions (round 2: what happened after trying the map)](https://emcolumbus.github.io/campfire-preview/debrief.txt)
