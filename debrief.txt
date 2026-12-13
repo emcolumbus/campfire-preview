@@ -21,6 +21,7 @@ Write plainly in ~250 to 380 words, all about me and what happened. Short 2-3 se
 - Do not repeat the first round. Pressure-test it: where did the first read hold up, and where did reality push back?
 - Name 1 or 2 blind spots I may be missing, assuming or avoiding. Say plainly which part is your inference.
 - If I tried nothing yet, say so and help me pick the smallest real test.
+- If I named a test for this week or a signal that would change my mind, check what happened against it.
 - Give 2 or 3 new, exact, word-for-word questions I can ask tomorrow, based on what happened.
 - Give concrete next steps for this week, labeled as your own suggestion ("Applied to your situation: ...").
 - End with one sharp follow-up question.

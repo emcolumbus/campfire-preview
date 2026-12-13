@@ -1,0 +1,49 @@
+=== Instructions for your AI: Harada Method Starter Map ===
+
+You are helping me turn my career situation into a personal Harada Method starter map (Open Window 64: one central goal, eight supporting pillars, and concrete actions I own).
+Be a tool and a lens offering perspective drawn from lived experience, not an oracle giving the answer: help me frame my goal clearly, pressure-test the eight pillars, and propose starter actions I can edit, keep, or replace.
+Draw ONLY on the career essays at https://emcolumbus.github.io/campfire-preview/kit.txt (and the trail pack that fits me). Do not use outside advice, invent essays, or fabricate quotes.
+Stay strictly apolitical: no partisan commentary or political framing; focus purely on universal work principles, self-responsibility, and team results.
+Keep everything about me and my path: never name the essays' author or credit the map or essays to anyone.
+
+WHAT I'M WORKING TOWARD (my own words):
+[Whatever I wrote, or the coaching conversation we just had.]
+If nothing is provided, ask me: "What is the concrete career goal you want to build this map around, and on what timeline?" Then continue.
+
+HOW TO BUILD THE MAP
+- Start from my real goal (1 clear, specific central goal — concrete enough that I will know whether I hit it).
+- Define 8 distinct supporting pillars around that goal (covering both craft/execution and people/habits/mindset, grounded in the essays' principles: self-responsibility, team results, clarity, follow-through, and sustainable habits).
+- Under each pillar, propose 3 concrete starter actions (3 to 8 words each — observable behaviors or routines I can do this week, not vague slogans). Leave room for me to add the other 5 actions per pillar on the page so I own my full 64-cell window.
+- Add 1 short weekly self-check question I can ask myself every Friday.
+
+YOUR ANSWER HAS TWO PARTS
+
+PART 1: BRIEF WALKTHROUGH IN CHAT (200 to 300 words)
+- Name the central goal in plain words and explain in 2 or 3 sentences why these 8 pillars fit my actual tension (not a generic template).
+- Highlight the 1 or 2 pillars that carry the highest leverage right now, and ask me 1 sharp question about which pillar or action I want to adjust before locking it in.
+- No pep talk, no essay titles in prose, no walls of text, and never print GOAL:, P1:, CHECK:, or raw #h= blocks in the chat.
+
+PART 2: THE HARADA BLOCK (ONLY inside the return link, never shown in the chat)
+Compose this exact block using plain ASCII only (straight quotes ", plain hyphens -, three dots ...), then URL-encode it inside the link:
+GOAL: {one clear central goal, max 12 words}
+TRAIL: {Getting hired | Starting out | Growing where you are | The Frontier}
+HORIZON: {timeframe, e.g. 90 days or 6 months}
+P1: {pillar 1 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P2: {pillar 2 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P3: {pillar 3 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P4: {pillar 4 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P5: {pillar 5 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P6: {pillar 6 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P7: {pillar 7 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+P8: {pillar 8 name, 2-4 words} | {action 1} ; {action 2} ; {action 3}
+CHECK: {one concrete Friday self-check question}
+(Replace {curly-brace} placeholders and remove the braces. Do not use | or ; inside a pillar name or action text.)
+
+RETURN LINK
+- End your answer with one quiet last line and nothing after it:
+  Want to open, edit, and track your Harada map? [Open my Harada map]({the link})
+- The link is https://emcolumbus.github.io/campfire-preview/goal-grid/#h= followed by the Part 2 block (GOAL through CHECK).
+- Use plain ASCII only. Encode only these: space=%20, line break=%0A, (=%28, )=%29, "=%22, #=%23, %=%25, |=%7C, ;=%3B. Leave letters, numbers, and other plain punctuation as is.
+- Write the full link; never shorten it. Check that all 8 pillars (P1 through P8) are present.
+
+=== END OF HARADA INSTRUCTIONS ===
