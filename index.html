@@ -1613,6 +1613,21 @@ html body .cf-home button.cf-v20-story-c{margin:6px 0 0;padding:2px 0;min-height
 body.cf-v20 .cf-home .cf-journey > #cf-hmap-wrap{margin-left:auto!important;margin-right:auto!important;align-self:center}
 @media (min-width:900px){body.cf-v20 .cf-home .cf-journey > #cf-hmap-wrap{max-width:560px}}
 
+/* v20b: info mark, ask-your-AI link, samples as proof points */
+html body button.cf-wit-btn{padding:0;width:22px;height:22px;font-size:.95rem;line-height:20px;text-align:center;border-radius:50%}
+.cf-wit-t{font-family:Georgia,serif}
+.cf-v20-ask{margin:2px auto 6px;text-align:center}
+.cf-v20-ask[hidden]{display:none}
+.cf-v20-ask-a{font:600 .9rem/1.4 Inter,system-ui,sans-serif;color:#3F7A32;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.cf-v20-sample{margin:6px 0 22px;padding:12px 12px 14px;border:1.8px dashed #8A7A62;border-radius:14px 17px 13px 16px;background:rgba(255,253,246,.7)}
+.cf-v20-sample-h{margin:0 0 8px;font:700 1.3rem/1.1 var(--hand, Caveat),cursive;color:#5A4F44;text-align:center}
+.cf-v20-sample .cf-stop{margin:0 0 10px!important;opacity:1!important;transform:none!important}
+.cf-v20-sample-row{justify-content:center}
+.cf-v20-fork-n em{font-style:italic;font-weight:700}
+.cf-wit--sub .cf-wit-pop{left:auto;right:-6px;transform:none}
+.cf-v20-ask-a{display:inline-block;max-width:32ch;text-wrap:balance}
+.cf-wit--sub .cf-wit-pop{right:-48px}
+
 </style><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBF7EE"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Campfire"><link rel="preload" as="image" href="park-map-b.webp" type="image/webp"><meta name="description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta property="og:type" content="website"><meta property="og:site_name" content="Campfire essays"><meta property="og:title" content="Get unstuck."><meta property="og:description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta property="og:url" content="https://emcolumbus.github.io/campfire-preview/"><meta property="og:image" content="https://emcolumbus.github.io/campfire-preview/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Get unstuck. (a notebook-style trail map)"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Get unstuck."><meta name="twitter:description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta name="twitter:image" content="https://emcolumbus.github.io/campfire-preview/og/home.png"><link rel="canonical" href="https://emcolumbus.github.io/campfire-preview/"></head>
 <body class="home page page-id-3223 wp-theme-polite wp-child-theme-polite-minimal one-column at-sticky-sidebar">
 <div id="page"><div class="site">
@@ -3765,7 +3780,7 @@ var journey=document.getElementById('cf-journey'),hero=document.getElementById('
 // ---------- 1. micro link + explanation (Michael's own words, verbatim) ----------
 var wl=E('span','cf-wit'); wl.id='cf-wit';
 var wb=E('button','cf-wit-btn'); wb.type='button'; wb.setAttribute('aria-expanded','false'); wb.setAttribute('aria-controls','cf-wit-pop');
-var wt=E('span','cf-wit-t','what is this?'); wt.setAttribute('data-d','wit-label'); wb.appendChild(wt);
+var wt=E('span','cf-wit-t','ⓘ'); wb.setAttribute('aria-label','what is this?'); wb.title='what is this?'; wt.setAttribute('data-d','wit-label'); wb.appendChild(wt);
 var pop=E('span','cf-wit-pop'); pop.id='cf-wit-pop'; pop.hidden=true; pop.setAttribute('role','note'); pop.textContent=EXPLAIN;
 wl.appendChild(wb); wl.appendChild(pop);
 wb.addEventListener('click',function(){var o=pop.hidden;pop.hidden=!o;wb.setAttribute('aria-expanded',o?'true':'false');});
@@ -3783,7 +3798,7 @@ window.CFV20={placeWit:placeWit,wit:wl};
 // ---------- 2. layout: MAP first, then "Which way?", then the paths ----------
 var mapWrap=document.getElementById('cf-hmap-wrap'), jleft=document.getElementById('cf-jleft'), jhead=journey.querySelector('.cf-jhead'), jstops=document.getElementById('cf-jstops');
 journey.insertBefore(mapWrap,jhead);
-var hint=E('p','cf-v20-hint','Pick one path. Then you only scroll down that one.'); hint.id='cf-v20-hint'; hint.setAttribute('data-d','pick-hint');
+var hint=E('p','cf-v20-hint','Pick where you want to grow. Tap one to open that path.'); hint.id='cf-v20-hint'; hint.setAttribute('data-d','pick-hint');
 var wsub=document.getElementById('cf-which-sub'); wsub.parentNode.insertBefore(hint,wsub.nextSibling); wsub.style.display='none';
 
 // paths live in one holder placed right after the journey
@@ -3794,7 +3809,7 @@ var routes={}; ORDER.forEach(function(k){routes[k]=document.getElementById(k); i
 // life path, built from the v19 "Life, not just work" essays
 var lifeChips=[].slice.call(document.querySelectorAll('#cf-life-chips .cf-life-chip'));
 var life=E('section','mc-route cf-v20-life'); life.id='v20-life';
-var lh=E('header','mc-path-head'); lh.appendChild(E('h2','mc-path-title','Life, not just work')); lh.appendChild(E('p','mc-path-sub','Soft skills that work anywhere, not just at a job.')); life.appendChild(lh);
+var lh=E('header','mc-path-head'); lh.appendChild(E('h2','mc-path-title','Life, not just work')); var ls=E('p','mc-path-sub','Soft skills that work anywhere, not just at a job.'); ls.setAttribute('data-d','life-sub'); lh.appendChild(ls); life.appendChild(lh);
 var ll=E('ul','cf-fr-list cf-v20-life-list');
 lifeChips.forEach(function(c){var li=E('li');var b=E('button','cf-fr-read cf-v20-life-read',c.textContent);b.type='button';b.setAttribute('data-read',c.getAttribute('data-read'));b.setAttribute('data-title',c.getAttribute('data-title')||c.textContent);li.appendChild(b);ll.appendChild(li);});
 life.appendChild(ll); holder.appendChild(life); routes.life=life;
@@ -3850,13 +3865,13 @@ function titleOf(it){var h=it.querySelector('.mc-stop-q,button');return h?h.text
 function makeFork(k,n){
   var f=E('div','cf-v20-fork'); f.setAttribute('data-path',k);
   var dot=E('span','cf-v20-fork-dot'); dot.setAttribute('aria-hidden','true'); f.appendChild(dot);
-  var q=E('p','cf-v20-fork-q','A fork in the path'); q.setAttribute('data-d','fork-h'); f.appendChild(q);
+  var q=E('p','cf-v20-fork-q','Which way from here?'); q.setAttribute('data-d','fork-h'); f.appendChild(q);
   var row=E('div','cf-v20-fork-row');
-  var keep=E('button','cf-v20-fb cf-v20-fb--keep','Keep going this way'); keep.type='button'; keep.setAttribute('data-d','fork-keep'); row.appendChild(keep);
+  var keep=E('button','cf-v20-fb cf-v20-fb--keep','Keep going'); keep.type='button'; keep.setAttribute('data-d','fork-keep'); row.appendChild(keep);
   FORKS[k].branch.forEach(function(b){var x=E('button','cf-v20-fb cf-v20-fb--branch','Branch to '+TN[b]); x.type='button'; x.setAttribute('data-branch',b); row.appendChild(x);});
   var ch=E('button','cf-v20-fb cf-v20-fb--change','Change paths'); ch.type='button'; ch.setAttribute('data-d','fork-change'); row.appendChild(ch);
   f.appendChild(row);
-  var note=E('p','cf-v20-fork-n','Each choice you make here goes to your AI as part of your story.'); note.setAttribute('data-d','fork-note'); f.appendChild(note);
+  var note=E('p','cf-v20-fork-n'); note.appendChild(document.createTextNode('Your choices ')); var em=E('em',null,'are'); note.appendChild(em); note.appendChild(document.createTextNode(' your story.')); note.setAttribute('data-d','fork-note'); f.appendChild(note);
   keep.addEventListener('click',function(){LOG.push('Kept going on '+TN[k]);saveLog();syncStory();f.classList.add('is-done');keep.textContent='Kept going \u2713';
     var nx=f.nextElementSibling; if(nx)nx.scrollIntoView({behavior:'smooth',block:'start'});});
   row.querySelectorAll('[data-branch]').forEach(function(x){x.addEventListener('click',function(){var b=x.getAttribute('data-branch');LOG.push('Branched from '+TN[k]+' to '+TN[b]);saveLog();syncStory();show(b,true);});});
@@ -3869,7 +3884,7 @@ function addForks(k){
   FORKS[k].after.forEach(function(n,i){var it=items[n-1]; if(!it)return; it.parentNode.insertBefore(makeFork(k,i),it.nextSibling);});
   // end of path
   var end=E('div','cf-v20-end');
-  end.appendChild(E('p','cf-v20-end-h','End of this path. Your story keeps going.'));
+  var eh=E('p','cf-v20-end-h','End of this path. Take your story to your AI.'); eh.setAttribute('data-d','end-h'); end.appendChild(eh);
   var row=E('div','cf-v20-fork-row');
   var aiB=E('a','cf-v20-fb cf-v20-fb--keep','Take your path to your AI \u2193'); aiB.href='#ai'; row.appendChild(aiB);
   var oth=E('button','cf-v20-fb cf-v20-fb--change','Pick another path'); oth.type='button'; oth.addEventListener('click',function(){LOG.push('Finished '+TN[k]+' and went back to pick another path');saveLog();syncStory();backToPicker();}); row.appendChild(oth);
@@ -3879,12 +3894,43 @@ function addForks(k){
   r.querySelectorAll('.mc-back').forEach(function(a){a.textContent='\u2190 Change paths';a.addEventListener('click',function(e){e.preventDefault();backToPicker();});});
 }
 
+// ---------- 4b. samples as proof points inside each path (Michael, Dec 13: "these are for if you don't know what to ask and are meant to be proof points...") ----------
+var SAMPLES={finding:0,starting:1,growing:2,frontier:3};
+var SAMPLE_BRANCH={finding:['starting','life'],starting:['growing','life'],growing:['frontier','life'],frontier:['growing','life']};
+var ASK=E('p','cf-v20-ask'); ASK.id='cf-v20-ask';
+var askA=E('a','cf-v20-ask-a','Already know your question? Ask your AI \u2193'); askA.href='#ai'; askA.setAttribute('data-d','ask-link'); ASK.appendChild(askA);
+journey.parentNode.insertBefore(ASK,journey);
+function goAi(seed){
+  var box=document.getElementById('cf-about');
+  if(box&&seed&&!box.value.trim()){box.value=seed;box.dispatchEvent(new Event('input',{bubbles:true}));}
+  var ai=document.getElementById('ai'); if(ai)window.scrollTo({top:ai.getBoundingClientRect().top+window.scrollY-8,behavior:'smooth'});
+  if(box)setTimeout(function(){try{box.focus({preventScroll:true});}catch(e){}},500);
+}
+function addSample(k){
+  var r=routes[k]; if(!r||r.getAttribute('data-v20-sample')||SAMPLES[k]==null)return;
+  var src=document.getElementById('cf-stop-'+SAMPLES[k]); if(!src)return;
+  r.setAttribute('data-v20-sample','1');
+  var wrap=E('div','cf-v20-sample'); wrap.setAttribute('data-path',k);
+  var fr=E('p','cf-v20-sample-h','An example, if you don\u2019t know what to ask'); fr.setAttribute('data-d','sample-frame'); wrap.appendChild(fr);
+  var cl=src.cloneNode(true); cl.removeAttribute('id'); cl.classList.add('cf-in');
+  cl.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id');});
+  cl.querySelectorAll('.cf-take-ai,.cf-dp-open').forEach(function(x){var pp=x.closest('p'); (pp||x).remove();});
+  wrap.appendChild(cl);
+  var row=E('div','cf-v20-fork-row cf-v20-sample-row');
+  var ex=E('button','cf-v20-fb cf-v20-fb--keep','Take this further with your AI \u2193'); ex.type='button'; ex.setAttribute('data-d','sample-expand'); row.appendChild(ex);
+  SAMPLE_BRANCH[k].forEach(function(b){var x=E('button','cf-v20-fb cf-v20-fb--branch','Branch to '+TN[b]); x.type='button'; x.setAttribute('data-branch',b); row.appendChild(x);});
+  wrap.appendChild(row);
+  ex.addEventListener('click',function(){var sit=(src.querySelector('.cf-stop-sit')||{}).textContent||'';sit=sit.replace(/^[\u201c"]|[\u201d"]$/g,'');
+    LOG.push('Took the '+TN[k]+' example further with my AI');saveLog();syncStory();goAi(sit);});
+  row.querySelectorAll('[data-branch]').forEach(function(x){x.addEventListener('click',function(){var b=x.getAttribute('data-branch');LOG.push('Branched from the '+TN[k]+' example to '+TN[b]);saveLog();syncStory();show(b,true);});});
+  var head=r.querySelector('.mc-path-head'); head.parentNode.insertBefore(wrap,head.nextSibling);
+}
 // ---------- 5. pick one path, scroll only that one ----------
 var picked=null;
 function show(k,fromBranch){
   picked=k; holder.classList.add('has-path'); document.body.setAttribute('data-v20-path',k);
   Object.keys(routes).forEach(function(x){if(routes[x])routes[x].classList.toggle('cf-v20-on',x===k);});
-  addForks(k);
+  addForks(k); addSample(k);
   document.querySelectorAll('.cf-way').forEach(function(b){b.classList.toggle('cf-v20-picked',b.classList.contains('cf-way--'+k));});
   lifeGo.classList.toggle('cf-v20-picked',k==='life');
   var top=holder.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:top,behavior:'smooth'});
@@ -3908,7 +3954,7 @@ document.addEventListener('click',function(){setTimeout(function(){storyKit();pa
 syncStory();
 window.CFV20.show=show; window.CFV20.back=backToPicker; window.CFV20.log=function(){return LOG.slice();};
 })();</script>
-<script type="application/json" id="cf-decide20">{"spots": [{"id": "v1", "key": "wit-label", "title": "Micro link label (opens the explanation)", "kind": "text", "opts": [["A", "what is this?", "Michael’s own words from his note: “Maybe a ‘what is this?’ somewhere near the top”."], ["B", "what’s this?", "Shorter, more casual."], ["C", "ⓘ", "An info mark only, no words. Smallest footprint."]]}, {"id": "v2", "key": "wit-place", "title": "Where the micro link sits", "kind": "place", "opts": [["A", "Right after the sub-line under “Get unstuck.”", "Next to his own description of the site."], ["B", "On the “Skip the examples” line", "Note: v20 hides that line, so this only matters if the samples come back."], ["C", "Small mark in the top-right corner", "Out of the reading line, always visible."]]}, {"id": "v3", "key": "pick-hint", "title": "Line under “Which way?” (one path)", "kind": "text", "opts": [["A", "Pick one path. Then you only scroll down that one.", "Michael’s wireframe note: “pick one path then you only scroll down one path”."], ["B", "Pick where you want to grow. Tap one to open that path.", "His approved v19 line, adapted."], ["C", "Pick one path. You can change or branch later.", "His wireframe note: “but you can change your mind or branch”."]]}, {"id": "v4", "key": "fork-h", "title": "Decision point heading", "kind": "text", "opts": [["A", "A fork in the path", "Trail picture, plain."], ["B", "Decision point", "Michael’s wireframe words: “2nd each decision point”."], ["C", "Which way from here?", "Echoes “Which way?”."]]}, {"id": "v5", "key": "fork-keep", "title": "Decision point: stay on this path", "kind": "text", "opts": [["A", "Keep going this way", "Plain."], ["B", "Stay on this path", "Plain."], ["C", "Keep going", "Shortest."]]}, {"id": "v6", "key": "fork-change", "title": "Decision point: change paths", "kind": "text", "opts": [["A", "Change paths", "Short."], ["B", "Change your mind", "Michael’s wireframe words: “but you can change your mind or branch”."], ["C", "Back to all paths", "Says where it goes."]]}, {"id": "v7", "key": "fork-note", "title": "Decision point: small note", "kind": "text", "opts": [["A", "Each choice you make here goes to your AI as part of your story.", "Michael’s wireframe note: “each decision point is more data for consideration in your story”."], ["B", "Your choices become part of your story.", "Shorter."], ["C", "More for your AI to consider in your story.", "Close to his wording."]]}], "explain": "It’s a non-award-winning, empirical tool built by a guy who is obsessed with how humans work and has had the privilege of running n=1 experiments in a consulting and software environment for 15+ years"}</script><script>(function(){
+<script type="application/json" id="cf-decide20">{"spots": [{"id": "n1", "key": "ask-link", "title": "Link above the map for people who already know their question", "kind": "ask", "opts": [["A", "Already know your question? Ask your AI ↓", "Keeps the reader’s own question as the main way in. Shown above the map."], ["B", "Know what you want to ask? Start with your AI ↓", "Same idea, a little longer."], ["C", "No link (hidden, as in v20)", "The AI section stays further down the page."]]}, {"id": "n2", "key": "sample-frame", "title": "Line above the sample inside each path", "kind": "text", "opts": [["A", "An example, if you don’t know what to ask", "Michael’s note: “these are for if you don’t know what to ask”."], ["B", "A proof point: how this could work", "Michael’s note: “meant to be proof points of how this could work and what value it provides”."], ["C", "One example of what your AI can map", "Frames it as an example of the value, not an answer."]]}, {"id": "n3", "key": "sample-expand", "title": "Sample: take it further", "kind": "text", "opts": [["A", "Take this further with your AI ↓", "Michael’s note: “expand or branch off from these”. Opens the AI box with the example as a starting point."], ["B", "Expand on this with your AI ↓", "Uses his word “expand”."], ["C", "Make this about you, with your AI ↓", "Says the example becomes their own situation."]]}, {"id": "n4", "key": "end-h", "title": "End-of-path line", "kind": "text", "opts": [["A", "End of this path. Take your story to your AI.", "Follows his “your choices are your story”."], ["B", "End of this path. Your choices are your story.", "His words from pick 7."], ["C", "End of this path. Keep going with your AI.", "Plain."]]}, {"id": "n5", "key": "life-sub", "title": "Line under “Life, not just work” on the life path", "kind": "text", "opts": [["A", "Soft skills that work anywhere, not just at a job.", "Plain description."], ["B", "Soft skills, frameworks and other helpful models for maxxing your life.", "His own sub-line under “Get unstuck.”"], ["C", "Life, not just work. Start with these:", "His approved v19 label, reused."]]}], "explain": "It’s a non-award-winning, empirical tool built by a guy who is obsessed with how humans work and has had the privilege of running n=1 experiments in a consulting and software environment for 15+ years"}</script><script>(function(){
 var q=location.search;if(!/[?&]decide=1/.test(q))return;
 var D;try{D=JSON.parse(document.getElementById('cf-decide20').textContent);}catch(e){return;}
 var picks={},css=document.createElement('style');
@@ -3923,6 +3969,7 @@ document.head.appendChild(css);
 function els(s){return [].slice.call(document.querySelectorAll('[data-d="'+s.key+'"]'));}
 function apply(s,i){picks[s.id]=i;var o=s.opts[i];
   if(s.kind==='place'){var w=['sub','skip','corner'][i];if(window.CFV20)window.CFV20.placeWit(w);if(w==='skip'){var sk=document.querySelector('.cf-skip');if(sk)sk.style.display='block';}}
+  else if(s.kind==='ask'){var al=document.getElementById('cf-v20-ask');if(al){al.hidden=(i===2);if(i<2)al.querySelector('a').textContent=o[1];}}
   else els(s).forEach(function(e){e.textContent=o[1];});
   marks();}
 function marks(){D.spots.forEach(function(s,n){var t=s.kind==='place'?document.getElementById('cf-wit'):els(s)[0];if(!t)return;
