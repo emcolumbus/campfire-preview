@@ -1628,7 +1628,55 @@ html body button.cf-wit-btn{padding:0;width:22px;height:22px;font-size:.95rem;li
 .cf-v20-ask-a{display:inline-block;max-width:32ch;text-wrap:balance}
 .cf-wit--sub .cf-wit-pop{right:-48px}
 
-</style><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBF7EE"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Campfire"><link rel="preload" as="image" href="park-map-b.webp" type="image/webp"><meta name="description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta property="og:type" content="website"><meta property="og:site_name" content="Campfire essays"><meta property="og:title" content="Get unstuck."><meta property="og:description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta property="og:url" content="https://emcolumbus.github.io/campfire-preview/"><meta property="og:image" content="https://emcolumbus.github.io/campfire-preview/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Get unstuck. (a notebook-style trail map)"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Get unstuck."><meta name="twitter:description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta name="twitter:image" content="https://emcolumbus.github.io/campfire-preview/og/home.png"><link rel="canonical" href="https://emcolumbus.github.io/campfire-preview/"></head>
+</style><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBF7EE"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Campfire"><link rel="preload" as="image" href="park-map-b.webp" type="image/webp"><meta name="description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta property="og:type" content="website"><meta property="og:site_name" content="Campfire essays"><meta property="og:title" content="Get unstuck."><meta property="og:description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta property="og:url" content="https://emcolumbus.github.io/campfire-preview/"><meta property="og:image" content="https://emcolumbus.github.io/campfire-preview/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Get unstuck. (a notebook-style trail map)"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Get unstuck."><meta name="twitter:description" content="Soft skills, frameworks and other helpful models to add to your toolkit for maxxing your life."><meta name="twitter:image" content="https://emcolumbus.github.io/campfire-preview/og/home.png"><link rel="canonical" href="https://emcolumbus.github.io/campfire-preview/"><style>
+/* ---- kinetic wireframe (Wireframe v2): question box up top, live local match, paper/ink warmth ---- */
+body.cf-kin .cf-kin-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.cf-kin #ai.cf-kin-ai{margin:6px auto 18px;max-width:760px}
+body.cf-kin #ai .cf-kit--main{background:var(--paper,#FBF7EE);box-shadow:3px 4px 0 rgba(43,38,34,.14)}
+body.cf-kin #ai .cf-ai-h{font-family:var(--hand)!important;font-weight:700;font-size:clamp(1.7rem,5.5vw,2.3rem);text-align:center;margin:2px 0 8px;color:var(--ink,#2B2622)}
+body.cf-kin #cf-about{background:#FFFDF7;border:1.8px solid var(--ink,#2B2622);min-height:78px}
+body.cf-kin #cf-about:focus{outline:3px solid rgba(238,127,45,.45);outline-offset:1px}
+body.cf-kin .cf-kin-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0 4px}
+body.cf-kin .cf-kin-chip{font:600 14px/1.2 inherit;font-family:inherit;color:var(--ink,#2B2622);background:#FFFDF7;border:1.6px solid var(--ink,#2B2622);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:7px 12px;cursor:pointer;box-shadow:1px 2px 0 rgba(43,38,34,.18);transition:transform .12s ease,background .15s ease}
+body.cf-kin .cf-kin-chip:hover{transform:translateY(-1px);background:var(--note,#FFF6C9)}
+body.cf-kin .cf-kin-chip.is-on{background:#FBE3CC;border-color:var(--fire-ink,#B4531A);box-shadow:1px 2px 0 rgba(180,83,26,.35)}
+body.cf-kin .cf-kin-chip--ns{border-style:dashed;color:var(--ink-soft,#5A4E45)}
+body.cf-kin .cf-kin-live{margin:12px 0 4px;padding:10px 10px 12px;border-top:1.5px dashed rgba(43,38,34,.35);animation:cfKinIn .28s ease both}
+@keyframes cfKinIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.cf-kin .cf-kin-live{animation:none}}
+body.cf-kin .cf-kin-status{font-family:var(--hand)!important;font-size:1.15rem;text-align:center;margin:2px 0 8px;color:var(--fire-ink,#B4531A)}
+body.cf-kin .cf-kin-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media (min-width:820px){body.cf-kin .cf-kin-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}}
+body.cf-kin .cf-kin-map .cf-hmap-wrap{position:static!important;max-width:420px!important;margin:0 auto!important}
+body.cf-kin .cf-kin-read-h{font-family:var(--hand)!important;font-size:1.2rem;margin:0 0 6px;color:var(--ink,#2B2622)}
+body.cf-kin .cf-kin-cards{display:grid;gap:9px}
+body.cf-kin .cf-kin-card{background:#FFFDF7;border:1.6px solid var(--ink,#2B2622);border-radius:225px 15px 255px 15px/15px 255px 15px 225px;padding:9px 11px 10px;box-shadow:2px 3px 0 rgba(43,38,34,.14)}
+body.cf-kin .cf-kin-badge{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:12px;color:var(--ink-soft,#5A4E45);text-transform:uppercase;letter-spacing:.04em}
+body.cf-kin .cf-kin-badge svg{width:22px;height:22px}
+body.cf-kin .cf-kin-title{font-family:var(--hand)!important;font-size:1.25rem;line-height:1.1;margin:0 0 4px;color:var(--ink,#2B2622)}
+body.cf-kin .cf-kin-quote{margin:0 0 6px;padding:2px 0 2px 10px;border-left:3px solid var(--fire,#EE7F2D);font-size:14.5px;line-height:1.45;color:var(--ink,#2B2622)}
+body.cf-kin .cf-kin-open{font:600 13px/1.2 inherit;font-family:inherit;background:none;border:0;padding:2px 0;color:var(--fire-ink,#B4531A);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.cf-kin .cf-kin-deep{margin:12px 0 0;padding:10px 8px;text-align:center;background:rgba(255,246,201,.55);border:1.5px dashed rgba(43,38,34,.4);border-radius:10px}
+body.cf-kin .cf-kin-deep-h{margin:0 0 7px;font-weight:600;color:var(--ink,#2B2622)}
+body.cf-kin .cf-kin-deep-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+body.cf-kin .cf-kin-ai-btn{display:inline-block;padding:7px 14px}
+/* compass: matching trails glow with a warm ember ink */
+body.cf-kin #cf-hmap .pm-fork{transition:opacity .25s ease}
+body.cf-kin #cf-hmap.cf-kin-active .pm-fork:not(.cf-kin-lit),body.cf-kin #cf-hmap.cf-kin-active .pm-area:not(.cf-kin-lit){opacity:.38}
+body.cf-kin #cf-hmap .pm-fork.cf-kin-lit .pm-path path:nth-child(2){stroke:#D9621A!important;stroke-width:9!important}
+body.cf-kin #cf-hmap .pm-fork.cf-kin-lit .pm-path path:first-child{stroke:#FFD9A8!important}
+body.cf-kin #cf-hmap .pm-fork.cf-kin-lit .pm-more path{stroke:#D9621A!important}
+body.cf-kin #cf-hmap .pm-area.cf-kin-lit .pm-board text{fill:#B4531A!important;font-weight:700}
+body.cf-kin #cf-hmap [data-trail]{transition:opacity .25s ease}
+/* below the fold */
+body.cf-kin .cf-kin-exh{font-family:var(--hand)!important;font-size:clamp(1.4rem,4.5vw,1.9rem);text-align:center;margin:34px 0 4px;color:var(--ink,#2B2622)}
+body.cf-kin .cf-kin-load{display:inline-block;margin:8px 0 2px;font:600 13px/1.2 inherit;font-family:inherit;background:none;border:0;color:var(--fire-ink,#B4531A);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.cf-kin .cf-kin-quiet{display:none!important}
+body.cf-kin .cf-top{display:block!important}
+body.cf-kin .cf-top > #ai{width:100%}
+body.cf-kin #ai .cf-starters{margin-top:10px}
+</style>
+</head>
 <body class="home page page-id-3223 wp-theme-polite wp-child-theme-polite-minimal one-column at-sticky-sidebar">
 <div id="page"><div class="site">
 <div class="pp-banner" role="note">Preview, not the live site</div>
@@ -3954,6 +4002,195 @@ document.addEventListener('click',function(){setTimeout(function(){storyKit();pa
 syncStory();
 window.CFV20.show=show; window.CFV20.back=backToPicker; window.CFV20.log=function(){return LOG.slice();};
 })();</script>
+<script>(function(){
+// Kinetic wireframe (Wireframe v2, zero-cost local). A layer on top of the current build: moves the question box up under the hero,
+// adds starter chips, a local matcher that lights up the map and snaps in verbatim essay cards, and a Go Deeper bar. No network, no API.
+var home=document.querySelector('.cf-home'); if(!home) return;
+var $=function(id){return document.getElementById(id);};
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function norm(s){return String(s||'').replace(/\s+/g,' ').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').trim();}
+document.body.classList.add('cf-kin');
+
+var hero=document.querySelector('.cf-top'), ai=$('ai'), about=$('cf-about'), journey=$('cf-journey'), mapWrap=$('cf-hmap-wrap');
+if(!hero||!ai||!about||!mapWrap) return;
+
+// ---------- 1. the question box moves up, right under the hero ----------
+hero.insertBefore(ai,hero.querySelector('.cf-hero').nextSibling);   // inside the header block, right under the hero
+var ask=document.getElementById('cf-v20-ask'); if(ask) ask.hidden=true;
+var skip=document.querySelector('.cf-skip'); if(skip) skip.hidden=true;
+var h=$('cf-ai-h'); if(h){h.textContent='What are you stuck on?';h.setAttribute('data-kin','h');}
+var lab=$('cf-about-label'); if(lab) lab.classList.add('cf-kin-sr');
+about.setAttribute('placeholder','A tough conversation, a career crossroads, feeling overlooked, human connection \u2014 anything...');
+ai.classList.add('cf-kin-ai');
+var ost=$('cf-starters'); if(ost) ost.classList.add('cf-kin-quiet');   // old career-only starters: the five new chips replace them up top
+['cf-orient','cf-frame'].forEach(function(id){var e=$(id);if(e)e.classList.add('cf-kin-quiet');});
+var sr=document.querySelector('#ai .cf-sample-row'); if(sr) sr.classList.add('cf-kin-quiet');
+
+// ---------- 2. five starter chips ----------
+var CHIPS=[
+ ['Tough conversation','I need to have a tough conversation with a coworker about something that keeps going wrong, and I\u2019m worried it will turn into an argument.'],
+ ['Career crossroads','I\u2019m at a career crossroads: stay where I am and try to grow, or leave for something new?'],
+ ['Feeling overlooked','I keep doing good work, but I feel overlooked. Other people seem to get the credit and the opportunities.'],
+ ['Human connection','I want to get better at human connection. I struggle to build real relationships and trust with people, even when I want to.']
+];
+var chips=E('div','cf-kin-chips'); chips.id='cf-kin-chips'; chips.setAttribute('role','group'); chips.setAttribute('aria-label','Starter ideas');
+CHIPS.forEach(function(c){var b=E('button','cf-kin-chip',c[0]);b.type='button';b.setAttribute('data-fill',c[1]);chips.appendChild(b);});
+var ns=E('button','cf-kin-chip cf-kin-chip--ns','Not sure yet'); ns.type='button'; ns.id='cf-kin-ns'; chips.appendChild(ns);
+var cnt=$('cf-about-count'); (cnt||about).parentNode.insertBefore(chips,(cnt||about).nextSibling);
+
+// ---------- 3. live response: compass map + first read + go deeper ----------
+var live=E('div','cf-kin-live'); live.id='cf-kin-live'; live.hidden=true;
+var status=E('p','cf-kin-status'); status.id='cf-kin-status'; status.setAttribute('aria-live','polite'); live.appendChild(status);
+var grid=E('div','cf-kin-grid'); live.appendChild(grid);
+var mapCol=E('div','cf-kin-map'); grid.appendChild(mapCol); mapCol.appendChild(mapWrap);
+var read=E('div','cf-kin-read'); grid.appendChild(read);
+var readH=E('p','cf-kin-read-h','Closest tools from the essays'); read.appendChild(readH);
+var cards=E('div','cf-kin-cards'); cards.id='cf-kin-cards'; read.appendChild(cards);
+var deep=E('div','cf-kin-deep'); live.appendChild(deep);
+var deepH=E('p','cf-kin-deep-h','Want to pressure-test this further with your AI?'); deep.appendChild(deepH);
+var deepRow=E('div','cf-kin-deep-row'); deep.appendChild(deepRow);
+var NAMES={chatgpt:'ChatGPT',claude:'Claude',grok:'Grok',perplexity:'Perplexity'};
+[].slice.call(document.querySelectorAll('#cf-chooser .cf-ai-btn[data-tpl]')).forEach(function(a){
+  var ai0=a.getAttribute('data-ai'); if(!NAMES[ai0])return;
+  var c=a.cloneNode(false); c.className='cf-btn cf-btn--ghost cf-ai-btn cf-kin-ai-btn cf-ai-btn--'+ai0; c.textContent=NAMES[ai0]; c.setAttribute('data-kin-ai',ai0); deepRow.appendChild(c);
+});
+chips.parentNode.insertBefore(live,chips.nextSibling);
+// keep the Go Deeper links in step with the box (same prefill the existing chooser uses)
+function syncDeep(){deepRow.querySelectorAll('[data-kin-ai]').forEach(function(c){var o=document.querySelector('#cf-chooser .cf-ai-btn[data-ai="'+c.getAttribute('data-kin-ai')+'"]');if(o)c.setAttribute('href',o.getAttribute('href'));});}
+about.addEventListener('input',function(){setTimeout(syncDeep,0);});
+deepRow.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-kin-ai]');if(!c)return;syncDeep();
+  // the existing loop: copy the prompt, then show the waiting/paste box under the Go Deeper bar
+  var q=(window.CampfireMap&&CampfireMap.prompt)?CampfireMap.prompt(false):'';
+  try{if(navigator.clipboard&&window.isSecureContext&&q)navigator.clipboard.writeText(q).catch(function(){});}catch(x){}
+  setTimeout(function(){var w=$('cf-wait');if(w){deep.parentNode.insertBefore(w,deep.nextSibling);w.hidden=false;$('cf-wait-err').hidden=true;document.documentElement.classList.add('cf-waiting');}},0);
+},true);
+
+// ---------- 4. local matcher over the essays already on the page ----------
+var DATA=JSON.parse($('cf-data').textContent);
+var TN={finding:'Getting hired',starting:'Starting out',growing:'Growing where you are',frontier:'The Frontier'};
+var ESS=[]; (function(){var seen={};
+  ['finding','starting','growing','frontier'].forEach(function(k){(DATA[k].stops||[]).forEach(function(s){
+    if(seen[s.t]){seen[s.t].trails.push(k);return;}
+    var node=document.getElementById(s.id); if(!node)return;
+    var body=norm(node.textContent), lead='';
+    var ans=node.querySelector('.mc-answer'); if(ans)lead=norm(ans.textContent);
+    var ps=[].slice.call(node.querySelectorAll('.mc-more-body p, .mc-more-body li, .mc-more-body blockquote, .mc-answer p')).map(function(p){return norm(p.textContent);}).filter(Boolean);
+    if(!lead)lead=ps[0]||'';
+    var e={id:s.id,t:s.t,trail:k,trails:[k],body:body,lead:lead,sents:ps,low:(s.t+' '+body).toLowerCase()};
+    seen[s.t]=e;ESS.push(e);});});
+})();
+var STOP=' a an the and or but if of to in on at for with by from as is are was were be been being am i me my mine we our you your yours he she it its they them their this that these those do does did done have has had can could will would should may might so than then there here what which who whom how why when where not no yes just really very about into over out up down off get got getting go going want need help stuck feel feels feeling like im ive dont cant anything something some any more most much many other others someone people thing things way ways also too even still yet know think make '.split(' ');
+var ST={};STOP.forEach(function(w){ST[w]=1;});
+function stem(w){w=w.replace(/'s$/,'');if(w.length>5)w=w.replace(/(ations?|ing|edly|ed|es|s|ly)$/,'');else if(w.length>4)w=w.replace(/(ed|es|s)$/,'');if(w.length>4)w=w.replace(/e$/,'');return w;}
+function toks(s){return norm(s).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!ST[w];}).map(stem).filter(function(w){return w.length>1;});}
+ESS.forEach(function(e){e.tw={};toks(e.t).forEach(function(w){e.tw[w]=1;});e.bw={};toks(e.body).forEach(function(w){e.bw[w]=(e.bw[w]||0)+1;});});
+// topic hints (both career and human / soft skills) -> essay titles they point to
+var TOPICS=[
+ [/\b(tough|hard|difficult|awkward|uncomfortable) (conversation|talk|chat)|\bconfront|conflict|argument|argu|fight|disagree|push ?back|defensive/i,['\u201cMy Perception Is\u2026\u201d','Setting Expectations','Apologies That Land','Giving/Getting Better Advice']],
+ [/\bfeedback|criticis|critiqu/i,['\u201cMy Perception Is\u2026\u201d','Giving/Getting Better Advice','Setting Expectations']],
+ [/connect|relationship|friend|lonel|belong|social|networking|rapport|people skills|human/i,['Soft Skills 101','Establishing Trust','When You Join a Team\u2026','Better Thank Yous']],
+ [/trust|reliab|credib/i,['Establishing Trust','Building Credibility']],
+ [/listen/i,['Soft Skills 101','Giving/Getting Better Advice','DiSC & Working Styles']],
+ [/communicat|speak|spoken|present|persuasi|charisma|small talk/i,['Soft Skills 101','\u201cMy Perception Is\u2026\u201d']],
+ [/boundar|say no|saying no|saying \u201c?no/i,['The Graceful Exit','Setting Expectations']],
+ [/confiden|imposter|impostor|self[- ]doubt|insecure/i,['Small Victories','Building Credibility','Soft Skills 101']],
+ [/sorry|apolog/i,['Apologies That Land']],
+ [/thank|gratitude|grateful/i,['Better Thank Yous']],
+ [/overlook|recogni|credit|invisible|unseen|noticed|promot|passed over|underpaid/i,['Building Credibility','The Five Levels','Match Quality']],
+ [/crossroads|stay or leave|leave|quit|next move|career change|pivot|switch careers|new direction|what'?s next/i,['Match Quality','The Five Levels','The Graceful Exit','Fit Check']],
+ [/interview|screen|callback/i,['First Interview','Pass The Screen','Fit Check']],
+ [/apply|application|resume|r\u00e9sum\u00e9|job hunt|job search|looking for a job|unemploy|laid off/i,['Better Ways to Apply','Get Shortlisted','The Best Systems Get The Best Jobs (Most of The Time)','First Step']],
+ [/new job|first job|onboard|started|starting|week one|first weeks?/i,['Start A New Job & Thrive','When You Join a Team\u2026','Establishing Trust']],
+ [/manager|managing|manage|lead|leader|1:1|one[- ]on[- ]one|direct report|accountab/i,['Leaders and Managers','Setting Expectations','\u201cMy Perception Is\u2026\u201d']],
+ [/team|coworker|colleague|boss|working styles?|personality/i,['When You Join a Team\u2026','DiSC & Working Styles']],
+ [/advice|mentor/i,['Giving/Getting Better Advice']],
+ [/risk|fail/i,['Failure Risk']],
+ [/expect/i,['Setting Expectations']],
+ [/management|hands[- ]on|ic\b|individual contributor/i,['Match Quality','Leaders and Managers']],
+ [/perfect|polish|ship/i,['Start A New Job & Thrive','Small Victories']]
+];
+function score(q){
+  var qt=toks(q), uniq={}; qt.forEach(function(w){uniq[w]=1;}); var qw=Object.keys(uniq);
+  var topics=TOPICS.filter(function(t){return t[0].test(q);});
+  return ESS.map(function(e){var s=0;
+    qw.forEach(function(w){if(e.tw[w])s+=4; if(e.bw[w])s+=1+Math.min(e.bw[w],3)*0.25;});
+    topics.forEach(function(t){var i=t[1].indexOf(e.t); if(i>=0)s+=6-i*1.2;});
+    return {e:e,s:s};}).filter(function(x){return x.s>0.5;}).sort(function(a,b){return b.s-a.s;});
+}
+function excerpt(e,q){
+  var qw=toks(q), best=null,bs=0;
+  e.sents.forEach(function(sn){ if(sn.length<25||sn.length>260)return; var st=toks(sn),n=0; qw.forEach(function(w){if(st.indexOf(w)>=0)n++;});
+    if(n>bs){bs=n;best=sn;} });
+  var out=best||e.lead||e.sents[0]||'';
+  if(out.length>240){var cut=out.slice(0,240);var sp=cut.lastIndexOf(' ');out=cut.slice(0,sp>120?sp:240)+'\u2026';}
+  return out;
+}
+var LIT=['finding','starting','growing','frontier'];
+function lightMap(trails){
+  var svg=$('cf-hmap'); if(!svg)return;
+  LIT.forEach(function(k){var on=trails.indexOf(k)>=0;
+    [].slice.call(svg.querySelectorAll('[data-trail="'+k+'"]')).forEach(function(g){g.classList.toggle('cf-kin-lit',on);});});
+  svg.classList.toggle('cf-kin-active',trails.length>0);
+}
+function render(){
+  var q=about.value.trim();
+  if(q.length<3){live.hidden=true;lightMap([]);return;}
+  var res=score(q);
+  if(!res.length){live.hidden=false;status.textContent='Nothing lit up yet. Add a few more words about where you\u2019re stuck, or try a starter above.';cards.innerHTML='';lightMap([]);return;}
+  var top=res.slice(0,3);
+  var trails=[]; res.slice(0,4).forEach(function(x){x.e.trails.forEach(function(k){if(trails.indexOf(k)<0&&x.s>=res[0].s*0.45)trails.push(k);});});
+  lightMap(trails);
+  live.hidden=false;
+  status.textContent=top.length+' matching tool'+(top.length===1?'':'s')+' lit up on the map'+(trails.length?' \u00b7 '+trails.map(function(k){return TN[k];}).join(', '):'');
+  cards.innerHTML='';
+  top.forEach(function(x){var e=x.e;
+    var c=E('article','cf-kin-card'); c.setAttribute('data-id',e.id);
+    var bd=E('p','cf-kin-badge'); var src=document.querySelector('.cf-card-badge .cf-badge--'+e.trail)||document.querySelector('.cf-badge--'+e.trail);
+    if(src){var s2=src.cloneNode(true);s2.removeAttribute('id');bd.appendChild(s2);} bd.appendChild(E('span','cf-kin-trail',TN[e.trail])); c.appendChild(bd);
+    c.appendChild(E('h3','cf-kin-title',e.t));
+    var bq=E('blockquote','cf-kin-quote','\u201c'+excerpt(e,q)+'\u201d'); bq.setAttribute('data-verbatim','1'); c.appendChild(bq);
+    var ob=E('button','cf-kin-open','Read in full'); ob.type='button'; ob.setAttribute('data-read',e.id); ob.setAttribute('data-title',e.t);
+    ob.addEventListener('click',function(){if(window.CampfireMap&&CampfireMap.openReader)CampfireMap.openReader(e.id,e.t,ob,e.trail);});
+    c.appendChild(ob); cards.appendChild(c);
+  });
+}
+var T=null; about.addEventListener('input',function(){clearTimeout(T);T=setTimeout(render,60);});
+chips.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.cf-kin-chip');if(!b)return;
+  if(b.id==='cf-kin-ns'){var ex=$('cf-kin-examples')||journey; ex.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  about.value=b.getAttribute('data-fill'); about.dispatchEvent(new Event('input',{bubbles:true}));
+  chips.querySelectorAll('.cf-kin-chip').forEach(function(x){x.classList.toggle('is-on',x===b);});
+  render(); setTimeout(syncDeep,0);
+});
+about.addEventListener('input',function(){chips.querySelectorAll('.cf-kin-chip').forEach(function(x){if(x.getAttribute('data-fill')!==about.value)x.classList.remove('is-on');});});
+
+// ---------- 5. below the fold: optional inspiration ----------
+var exH=E('p','cf-kin-exh','Not sure what to ask? See how others use it'); exH.id='cf-kin-examples';
+journey.parentNode.insertBefore(exH,journey);
+journey.classList.add('cf-kin-below');
+// examples can be loaded into the box
+function addLoad(){[].slice.call(document.querySelectorAll('.cf-stop .cf-take-ai, .cf-v20-sample')).forEach(function(){});}
+[].slice.call(document.querySelectorAll('.cf-sa-pane')).forEach(function(pn){
+  if(pn.querySelector('.cf-kin-load'))return;
+  var b=E('button','cf-kin-load','Load this example into the box'); b.type='button';
+  b.addEventListener('click',function(){var q=pn.querySelector('.cf-sa-q');var t=q?norm(q.textContent).replace(/^[\u201c"]|[\u201d"]$/g,''):'';if(!t)return;
+    about.value=t;about.dispatchEvent(new Event('input',{bubbles:true}));render();window.scrollTo({top:ai.getBoundingClientRect().top+window.scrollY-8,behavior:'smooth'});about.focus({preventScroll:true});});
+  pn.appendChild(b);
+});
+
+// ---------- 6. draft wording notes ----------
+var tb=document.querySelector('#draft-notes .cf-notes-t tbody');
+if(tb){[['Question heading at the top','What are you stuck on?'],['Question box placeholder','A tough conversation, a career crossroads, feeling overlooked, human connection \u2014 anything...'],
+ ['Starter chips','Tough conversation \u00b7 Career crossroads \u00b7 Feeling overlooked \u00b7 Human connection \u00b7 Not sure yet'],
+ ['Starter chip text: Tough conversation',CHIPS[0][1]],['Starter chip text: Career crossroads',CHIPS[1][1]],['Starter chip text: Feeling overlooked',CHIPS[2][1]],['Starter chip text: Human connection',CHIPS[3][1]],
+ ['Live match status','{n} matching tools lit up on the map \u00b7 {trails}'],['Cards heading','Closest tools from the essays'],['Card button','Read in full'],
+ ['Go Deeper bar','Want to pressure-test this further with your AI?'],['Below the fold heading','Not sure what to ask? See how others use it'],['Example button','Load this example into the box'],
+ ['No-match line','Nothing lit up yet. Add a few more words about where you\u2019re stuck, or try a starter above.']
+].forEach(function(r){var tr=document.createElement('tr');tr.appendChild(E('td',null,'v19 \u00b7 '+r[0]));tr.appendChild(E('td',null,r[1]));tr.appendChild(E('td',null,'DRAFT, needs Michael\u2019s words'));tb.appendChild(tr);});}
+
+if(about.value.trim())render();
+window.CFKIN={score:function(q){return score(q).map(function(x){return [x.e.t,Math.round(x.s*10)/10];});},essays:ESS.length,render:render};
+})();
+</script>
 <script type="application/json" id="cf-decide20">{"spots": [{"id": "n1", "key": "ask-link", "title": "Link above the map for people who already know their question", "kind": "ask", "opts": [["A", "Already know your question? Ask your AI ↓", "Keeps the reader’s own question as the main way in. Shown above the map."], ["B", "Know what you want to ask? Start with your AI ↓", "Same idea, a little longer."], ["C", "No link (hidden, as in v20)", "The AI section stays further down the page."]]}, {"id": "n2", "key": "sample-frame", "title": "Line above the sample inside each path", "kind": "text", "opts": [["A", "An example, if you don’t know what to ask", "Michael’s note: “these are for if you don’t know what to ask”."], ["B", "A proof point: how this could work", "Michael’s note: “meant to be proof points of how this could work and what value it provides”."], ["C", "One example of what your AI can map", "Frames it as an example of the value, not an answer."]]}, {"id": "n3", "key": "sample-expand", "title": "Sample: take it further", "kind": "text", "opts": [["A", "Take this further with your AI ↓", "Michael’s note: “expand or branch off from these”. Opens the AI box with the example as a starting point."], ["B", "Expand on this with your AI ↓", "Uses his word “expand”."], ["C", "Make this about you, with your AI ↓", "Says the example becomes their own situation."]]}, {"id": "n4", "key": "end-h", "title": "End-of-path line", "kind": "text", "opts": [["A", "End of this path. Take your story to your AI.", "Follows his “your choices are your story”."], ["B", "End of this path. Your choices are your story.", "His words from pick 7."], ["C", "End of this path. Keep going with your AI.", "Plain."]]}, {"id": "n5", "key": "life-sub", "title": "Line under “Life, not just work” on the life path", "kind": "text", "opts": [["A", "Soft skills that work anywhere, not just at a job.", "Plain description."], ["B", "Soft skills, frameworks and other helpful models for maxxing your life.", "His own sub-line under “Get unstuck.”"], ["C", "Life, not just work. Start with these:", "His approved v19 label, reused."]]}], "explain": "It’s a non-award-winning, empirical tool built by a guy who is obsessed with how humans work and has had the privilege of running n=1 experiments in a consulting and software environment for 15+ years"}</script><script>(function(){
 var q=location.search;if(!/[?&]decide=1/.test(q))return;
 var D;try{D=JSON.parse(document.getElementById('cf-decide20').textContent);}catch(e){return;}
