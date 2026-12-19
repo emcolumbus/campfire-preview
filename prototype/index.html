@@ -198,6 +198,45 @@ footer a{color:var(--ink2)}
 .chip:before{content:"";position:absolute;left:5px;top:50%;width:4px;height:4px;border-radius:50%;background:#b9a98c;transform:translateY(-50%)}
 .chip.on{background:#FFFDF7;border-color:var(--line);color:var(--ink);font-weight:600;box-shadow:3px 0 0 var(--ember2) inset}
 .chiplabel{font-family:var(--ui);font-size:11px;color:var(--ink2);text-align:left;margin:0 0 4px}
+/* ---------- swipe deck ---------- */
+.deck{position:relative;margin-top:6px}
+.deckrow{display:block}
+.deckstack{position:relative;margin:14px 10px 0}
+.deckstack:before,.deckstack:after{content:"";position:absolute;inset:0;background:#FFFDF7;border:1.5px solid #d3c4a6;border-radius:6px 14px 8px 10px;box-shadow:2px 3px 0 rgba(58,48,37,.07);pointer-events:none}
+.deckstack:before{transform:translate(9px,7px);opacity:.75;z-index:0}
+.deckstack:after{transform:translate(-8px,4px);opacity:.9;z-index:0}
+.deckcard{position:relative;z-index:1;background:#FFFDF7;border:1.6px solid #cbbd9f;border-radius:6px 14px 8px 10px;box-shadow:3px 5px 0 rgba(58,48,37,.12);padding:6px 12px 16px;touch-action:pan-y;cursor:grab;transition:transform .22s ease,opacity .22s ease}
+.deckcard.dragging{transition:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.deckcard.goneL{transform:translateX(-130%) rotate(-14deg)!important;opacity:0}
+.deckcard.goneR{transform:translateX(130%) rotate(14deg)!important;opacity:0}
+.deckcard.deal{animation:deal .32s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes deal{from{transform:translateY(14px) scale(.96) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
+.stamp{position:absolute;top:18px;z-index:3;font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;letter-spacing:.04em;padding:2px 12px 4px;border:3px solid currentColor;border-radius:8px 5px 7px 6px;opacity:0;pointer-events:none;background:rgba(255,253,247,.7)}
+.stampL{left:16px;color:#6b5a45;transform:rotate(-12deg)}
+.stampR{right:16px;color:var(--moss);transform:rotate(10deg)}
+.decktop{display:flex;justify-content:space-between;align-items:center;font-family:var(--ui);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:2px 2px 0}
+.decktop .kept{color:var(--moss);text-transform:none;letter-spacing:0;font-size:12px}
+.deckcard .spot{margin-top:0}
+.deckctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 2px}
+.deckctl .pill{font-family:var(--hand);font-weight:700;font-size:21px;line-height:1;background:var(--paper2);border:1.6px solid var(--line);border-radius:16px 11px 15px 10px;padding:6px 14px;box-shadow:2px 2px 0 rgba(58,48,37,.16)}
+.deckctl .pill.keep{border-color:var(--moss);color:#4f5a2f}
+.deckctl .dhint{font-family:var(--body);font-style:italic;font-size:13px;color:var(--ink2);text-align:center;line-height:1.2;flex:1}
+.flank{display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:40;font-family:var(--hand);font-weight:700;font-size:22px;background:#F1E6CF;border:1.6px solid var(--moss);color:#4f5a2f;border-radius:14px 10px 13px 9px;padding:4px 16px;box-shadow:2px 3px 0 rgba(58,48,37,.18);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#campart.pulse{animation:camppulse .6s ease}
+@keyframes camppulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.choices.two{grid-template-columns:repeat(2,1fr);max-width:340px;margin-left:auto;margin-right:auto}
+@media (min-width:760px){
+ .deckrow{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:start;gap:10px}
+ .deckstack{margin:14px 0 0}
+ .flank{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:sticky;top:calc(var(--barh,80px) + 38vh);width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFDF6,#F1E6CF);border:2px solid var(--line);box-shadow:2px 3px 0 rgba(58,48,37,.18);font-family:var(--hand);font-weight:700;line-height:1}
+ .flank .fa{font-size:30px}.flank .fl{font-size:19px}
+ .flank.keep{border-color:var(--moss);color:#4f5a2f}
+ .flank:active{transform:translateY(2px)}
+ .deckctl .pill{display:none}
+ .deckctl .dhint{font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.noprint,#campbar,.choices,.gate,.landmarks,.tools{display:none!important}}
 </style>
@@ -530,16 +569,23 @@ function showcaseHTML(tid,i){
  const e=BY[list[k]];
  const packed=S.collected.includes(tid);
  const chips=list.length>1?'<div class="chiplabel">Different angles on this — tap whichever one hits first:</div><div class="chips" role="tablist" aria-label="Essays in this tool">'+list.map((x,n)=>'<button class="chip'+(n===k?' on':'')+'" role="tab" aria-selected="'+(n===k)+'" data-tab="'+n+'" data-show="'+i+'">'+esc(BY[x].title)+(essayIsNew(x)?'<span class="newb">New since your last visit</span>':'')+'</button>').join('')+'</div>':'';
- const acts='<div class="spotacts"><button class="b'+(packed?'':' pri')+'" data-act="pack" data-show="'+i+'">'+(packed?'✓ Packed in Your Camp':'Pack in Your Camp')+'</button><button class="b flip" data-act="flip" data-show="'+i+'">Not this one—try another</button></div>';
- return '<div class="seg show" id="show'+i+'" data-tool="'+tid+'"><div class="spot">'+burstSVG()+'<div class="inner">'+gearSVG(tid)+'<div class="st">'+esc(T.name)+'</div></div></div>'+
+ const wildHere=S.steps[i]&&S.steps[i].wild&&S.steps[i].wild.tool===tid;
+ return '<div class="seg show deck" id="show'+i+'" data-tool="'+tid+'" data-show="'+i+'"><div class="deckrow">'+
+  '<button class="flank pass" data-deck="pass" data-show="'+i+'" aria-label="Pass: deal the next tool"><span class="fa" aria-hidden="true">←</span><span class="fl">Pass</span></button>'+
+  '<div class="deckstack"><div class="deckcard'+(DECK_DEAL?' deal':'')+'" data-deckcard="'+i+'">'+
+  '<div class="stamp stampL" aria-hidden="true">NEXT</div><div class="stamp stampR" aria-hidden="true">KEPT IN CAMP</div>'+
+  '<div class="decktop"><span>'+(wildHere?'Wildcard · from '+esc(PATHS[S.steps[i].wild.from].name):'from the deck')+'</span>'+(packed?'<span class="kept">✓ In Your Camp</span>':'')+'</div>'+
+  '<div class="spot">'+burstSVG()+'<div class="inner">'+gearSVG(tid)+'<div class="st">'+esc(T.name)+'</div></div></div>'+
   (T.gut?'<div class="note" style="margin-top:4px">'+esc(T.gut)+'</div>':'')+
   (e&&e.open?'<blockquote class="opline" data-open="'+e.slug+'">“'+esc(e.open)+'”</blockquote>':'')+
-  acts+
   '<div class="howto">&amp; how to use it</div>'+chips+
   '<article class="essay" data-essay="'+(e?e.slug:'')+'">'+(list.length>1&&e?'<div class="eh">'+esc(e.title)+'</div>':'')+(e?e.html:'')+'<div class="src">From the essays · word for word</div></article>'+
-  acts+
-  '<div class="choices"><button class="ch" data-act="course">Change course</button><button class="ch mid" data-act="ai">Ask AI</button><button class="ch" data-act="browse">Browse another tool</button></div>'+
-  '<div class="note">Wander the clearing and pick up whatever fits.</div></div>';
+  '</div></div>'+
+  '<button class="flank keep" data-deck="keep" data-show="'+i+'" aria-label="Keep in Your Camp and deal the next tool"><span class="fa" aria-hidden="true">→</span><span class="fl">Keep</span></button>'+
+  '</div>'+
+  '<div class="deckctl"><button class="pill" data-deck="pass" data-show="'+i+'">← Pass</button><span class="dhint">Swipe left to pass · swipe right to keep</span><button class="pill keep" data-deck="keep" data-show="'+i+'">Keep →</button></div>'+
+  '<div class="choices two"><button class="ch" data-act="course">Change course</button><button class="ch mid" data-act="ai">Ask AI</button></div>'+
+  '<div class="note">Swipe or tap through the deck, or scroll back up to the clearing to pick any tool.</div></div>';
 }
 function renderCamp(newest){
  document.getElementById('campart').innerHTML=campSVG(S.collected,newest);
@@ -599,9 +645,7 @@ document.addEventListener('click',ev=>{
  if(t.dataset.revisit){revisit(t.dataset.revisit);return}
  const a=t.dataset.act;
  if(a==='course'){ if(S.steps[S.steps.length-1].type!=='fork') S.steps.push({type:'fork'}); S.aiOpen=false;save();render();scrollToEl(document.getElementById('fork'+(S.steps.length-1)),84);return}
- if(a==='pack'){const i=+t.dataset.show,tid=S.steps[i].picked;const isNew=tid&&!S.collected.includes(tid);if(isNew)S.collected.push(tid);const y=scrollY;save();render(isNew?tid:null);scrollTo({top:y});return}
- if(a==='flip'){const i=+t.dataset.show;flipTool(i);return}
- if(a==='browse'){const rolls=trail.querySelectorAll('.roll');const r=rolls[rolls.length-1];S.aiOpen=false;save();render();const rr=trail.querySelectorAll('.roll');scrollToEl(rr[rr.length-1],barH()+6);return}
+ if(t.dataset.deck){deckAction(+t.dataset.show,t.dataset.deck);return}
  if(a==='more'){ S.steps.push({type:'gate',path:currentPath(),tools:pickTools(currentPath()),picked:null}); S.aiOpen=false;save();render();const g=trail.querySelectorAll('.pov');if(g.length)scrollTo({top:gateStart(g[g.length-1]),behavior:'auto'});return}
  if(a==='ai'){ S.aiOpen=!S.aiOpen;save();render();if(S.aiOpen)scrollToEl(document.getElementById('aidrawer'),84);return}
  if(a==='copyai'){navigator.clipboard&&navigator.clipboard.writeText(promptText());t.textContent='Copied';return}
@@ -621,19 +665,93 @@ function revisit(tid){
 }
 
 function markSeen(i,tid){S.seen=S.seen||{};const a=S.seen[i]=S.seen[i]||[];if(!a.includes(tid))a.push(tid)}
-/* instant flip: another tool from the same trail's clearing, no repeats until all have been seen */
-function flipTool(i){
- const st=S.steps[i]; if(!st||st.type!=='gate')return;
- const all=allTools(st.path); S.seen=S.seen||{};
- let seen=S.seen[i]||[]; if(st.picked&&!seen.includes(st.picked))seen.push(st.picked);
- let pool=all.filter(t=>!seen.includes(t));
- if(!pool.length){seen=st.picked?[st.picked]:[];pool=all.filter(t=>t!==st.picked)}
- if(!pool.length)return;
- const next=pool[Math.floor(Math.random()*pool.length)];
- S.seen[i]=seen; markSeen(i,next);
- st.picked=next; S.tabs=S.tabs||{}; S.tabs[i]=0; S.aiOpen=false; S.open=next; save(); render();
- scrollToEl(document.getElementById('show'+i),barH()+6);
+/* ---------- swipe deck: left = pass / next RNG, right = keep in Your Camp + next RNG ---------- */
+let DECK_DEAL=false, DECK_BUSY=false;
+function deckPool(st){
+ const pool=allTools(st.path).slice();
+ if(st.wild&&TOOLS[st.wild.tool]&&!pool.includes(st.wild.tool))pool.push(st.wild.tool);
+ return pool;
 }
+function nextDeckTool(i){
+ const st=S.steps[i]; if(!st||st.type!=='gate')return null;
+ const pool=deckPool(st); S.seen=S.seen||{};
+ let seen=S.seen[i]||[]; if(st.picked&&!seen.includes(st.picked))seen.push(st.picked);
+ let c=pool.filter(t=>!seen.includes(t));
+ if(!c.length){seen=st.picked?[st.picked]:[];c=pool.filter(t=>t!==st.picked)} // deck finished: reshuffle
+ // fresh tools first: prefer tools not already kept in Your Camp while any remain
+ const fresh=c.filter(t=>!S.collected.includes(t)); if(fresh.length)c=fresh;
+ if(!c.length)return null;
+ const next=c[Math.floor(Math.random()*c.length)];
+ S.seen[i]=seen; markSeen(i,next);
+ return next;
+}
+function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast noprint';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.textContent=msg;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600);}
+function deckAction(i,dir,card){
+ if(DECK_BUSY)return; const st=S.steps[i]; if(!st||st.type!=='gate')return;
+ const keep=dir==='keep'; const tid=st.picked; let kept=false;
+ if(keep&&tid){kept=!S.collected.includes(tid); if(kept)S.collected.push(tid);}
+ const next=nextDeckTool(i);
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ card=card||document.querySelector('.deckcard[data-deckcard="'+i+'"]');
+ const finish=()=>{
+  if(next){st.picked=next;S.tabs=S.tabs||{};S.tabs[i]=0;S.open=next;markViewed(next);}
+  S.aiOpen=false; save(); DECK_DEAL=!reduce; render(kept?tid:null); DECK_DEAL=false;
+  const sh=document.getElementById('show'+i); if(sh){const y=sh.getBoundingClientRect().top+scrollY-(barH()+6); if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:'auto'});}
+  if(keep){toast(kept?'Added to Your Camp':'Already in Your Camp');const ca=document.getElementById('campart');ca.classList.remove('pulse');void ca.offsetWidth;ca.classList.add('pulse');}
+  DECK_BUSY=false;
+ };
+ if(card&&!reduce){DECK_BUSY=true;card.classList.remove('dragging');card.classList.add(keep?'goneR':'goneL');setTimeout(finish,210);} else finish();
+}
+function activeDeck(){const cards=trail.querySelectorAll('.deckcard');return cards.length?cards[cards.length-1]:null}
+addEventListener('keydown',ev=>{
+ if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;
+ const a=document.activeElement; if(a&&(a.matches('input,textarea,select')||a.isContentEditable))return;
+ if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
+ const card=activeDeck(); if(!card)return;
+ const r=card.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return; // only while the deck is on screen
+ ev.preventDefault(); deckAction(+card.dataset.deckcard,ev.key==='ArrowLeft'?'pass':'keep',card);
+});
+(function(){
+ let d=null;
+ const interactive=el=>!!el.closest('button,a,input,textarea,select,[data-tab],summary');
+ trail.addEventListener('pointerdown',ev=>{
+  const card=ev.target.closest('.deckcard'); if(!card||DECK_BUSY)return;
+  if(ev.pointerType==='mouse'&&ev.button!==0)return;
+  if(interactive(ev.target))return;
+  d={card,id:ev.pointerId,x:ev.clientX,y:ev.clientY,dx:0,lock:null,type:ev.pointerType};
+ });
+ trail.addEventListener('pointermove',ev=>{
+  if(!d||ev.pointerId!==d.id)return;
+  const dx=ev.clientX-d.x, dy=ev.clientY-d.y;
+  if(!d.lock){
+   if(Math.abs(dy)>12&&Math.abs(dy)>=Math.abs(dx)){d=null;return} // vertical reading scroll wins
+   if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.35){d.lock='x';d.card.classList.add('dragging');try{d.card.setPointerCapture(d.id)}catch(e){}
+     const sel=getSelection&&getSelection(); if(sel)sel.removeAllRanges();}
+   else return;
+  }
+  ev.preventDefault(); d.dx=dx;
+  d.card.style.transform='translateX('+dx+'px) rotate('+(dx/22).toFixed(2)+'deg)';
+  const k=Math.min(1,Math.abs(dx)/90);
+  d.card.querySelector('.stampL').style.opacity=dx<0?k:0;
+  d.card.querySelector('.stampR').style.opacity=dx>0?k:0;
+ });
+ const end=(ev,cancel)=>{
+  if(!d||ev.pointerId!==d.id)return; const cur=d; d=null;
+  if(cur.lock!=='x')return;
+  cur.card.classList.remove('dragging');
+  cur.card.querySelector('.stampL').style.opacity=0; cur.card.querySelector('.stampR').style.opacity=0;
+  const th=Math.min(110,Math.max(60,cur.card.offsetWidth*0.22));
+  if(!cancel&&Math.abs(cur.dx)>th){deckAction(+cur.card.dataset.deckcard,cur.dx<0?'pass':'keep',cur.card);cur.card.style.transform='';}
+  else{cur.card.style.transform='';}
+  // swallow the click that follows a drag
+  const swallow=e=>{e.stopPropagation();e.preventDefault();};
+  trail.addEventListener('click',swallow,true); setTimeout(()=>trail.removeEventListener('click',swallow,true),350);
+ };
+ trail.addEventListener('pointerup',ev=>end(ev,false));
+ trail.addEventListener('pointercancel',ev=>end(ev,true));
+ trail.addEventListener('dragstart',ev=>{if(ev.target.closest('.deckcard'))ev.preventDefault()});
+})();
 
 /* ---------- reader-POV gate: walk through it as you scroll ---------- */
 function updateGates(){
