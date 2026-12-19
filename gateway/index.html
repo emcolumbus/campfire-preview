@@ -134,7 +134,7 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
     </header>
     <div class="card ask">
       <textarea id="txtA" maxlength="700" placeholder="Tell me what happened in 2–3 sentences." aria-label="Tell me what happened"></textarea>
-      <div class="row"><span class="note">Try:</span><span id="exA"></span><span class="count" id="cntA">0 / 700</span></div>
+      <div class="row"><span></span><span class="count" id="cntA">0 / 700</span></div>
       <button class="go" id="goA" type="button">Break it down →</button>
     </div>
     <div class="sec">What applies here</div>
@@ -240,13 +240,11 @@ function renderSit() {
   const s = SITS[sitId];
   $('#sitHead').textContent = s.head;
   $('#toolsA').innerHTML = s.tools.map(t => toolCard(t)).join('');
-  $('#exA').innerHTML = s.examples.map((x, i) => '<button type="button" class="chip" data-ex="' + i + '">Example ' + (i + 1) + '</button>').join(' ');
   $('#txtA').value = ''; counter($('#txtA'), $('#cntA'));
   $('#afterA').hidden = true; $('#afterA').innerHTML = '';
   $('#pills').innerHTML = Object.entries(SITS).map(([id, v]) => '<a class="pill' + (id === sitId ? ' on' : '') + '" data-sit="' + id + '" href="?s=' + id + '">' + esc(v.pill) + '</a>').join(' ');
   document.title = 'Campfire · ' + s.pill;
 }
-$('#exA').addEventListener('click', ev => { const b = ev.target.closest('[data-ex]'); if (!b) return; $('#txtA').value = SITS[sitId].examples[+b.dataset.ex].slice(0, 700); counter($('#txtA'), $('#cntA')); });
 $('#txtA').addEventListener('input', () => counter($('#txtA'), $('#cntA')));
 $('#pills').addEventListener('click', ev => { const a = ev.target.closest('[data-sit]'); if (!a) return; ev.preventDefault(); sitId = a.dataset.sit; history.replaceState(null, '', '?s=' + sitId); renderSit(); window.scrollTo(0, 0); });
 $('#goA').addEventListener('click', () => {
