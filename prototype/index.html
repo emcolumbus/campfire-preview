@@ -112,7 +112,7 @@ footer a{color:var(--ink2)}
 .landmarks{grid-template-columns:repeat(2,1fr);gap:10px 14px}
 .lm .nm{font-size:24px}
 /* reader-POV gate pass-through */
-.pov{position:relative;height:200vh;margin:0 -14px}
+.pov{position:relative;height:160vh;margin:0 -14px}
 .povstick{position:sticky;top:var(--barh,80px);height:calc(100vh - var(--barh,80px));height:calc(100svh - var(--barh,80px));overflow:hidden;overflow-x:clip}
 .stage{position:absolute;inset:0;overflow:hidden;--p:0}
 .povart{position:absolute;left:50%;top:50%;width:max(100%, calc((100vh - var(--barh,80px)) * 0.72));width:max(100%, calc((100svh - var(--barh,80px)) * 0.72));aspect-ratio:400/560;transform:translate(-50%,-50%);pointer-events:none}
@@ -167,8 +167,8 @@ footer a{color:var(--ink2)}
 .tool .gut{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.02;margin-top:2px}
 .tool .tt{font-family:var(--ui);font-weight:600;font-size:11.5px;line-height:1.2;margin-top:4px;color:var(--ink2)}
 .tool.picked{outline:2px dashed var(--ember);outline-offset:2px}
-.ahead{font-family:var(--hand);font-size:30px;color:var(--ink2);line-height:1.05}
-.ahead small{display:block;font-family:var(--body);font-style:italic;font-size:15px;margin-top:4px}
+.clearing .roll{width:100%;max-width:532px;padding:0;transform:scale(var(--fit,1));transform-origin:50% 50%}
+.clearing .seg{animation:none}
 /* spotlight */
 .opline{font-family:var(--body);font-style:italic;font-size:18px;line-height:1.35;margin:10px 14px 0;color:var(--ink)}
 .spotacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
@@ -373,10 +373,10 @@ function render(newest){
   if(st.type==='gate'){
    gateN++;
    h+='<div class="seg pov" data-gate="'+gateN+'"><div class="povstick"><div class="stage">'+
-      '<div class="clearing"><div class="ahead">the clearing is just ahead<small>every tool on this trail, laid out for you</small></div></div>'+
+      '<div class="clearing">'+toolRollHTML(st,i)+'</div>'+
       povGateSVG()+
       '<div class="hint"><span class="ha" aria-hidden="true">↓</span><span class="ht">Scroll to walk through</span><button class="stepthru" data-stepthru="1">or tap to step through</button></div>'+
-      '</div></div></div>'+pathSVG(flip)+toolRollHTML(st,i);
+      '</div></div></div>';
    flip=!flip;
    if(st.picked){h+=showcaseHTML(st.picked,i)}
   } else if(st.type==='fork'){
@@ -456,7 +456,7 @@ function choosePath(k,forkIdx){
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('button,a,[data-tool]'); if(!t)return;
  if(t.classList.contains('lm')){const fork=t.closest('[data-fork]');choosePath(t.dataset.path,fork?+fork.dataset.fork:null);return}
- if(t.dataset.stepthru){const pov=t.closest('.pov');const roll=pov.nextElementSibling&&pov.nextElementSibling.classList.contains('pathsvg')?pov.nextElementSibling.nextElementSibling:null;if(roll&&roll.classList.contains('roll'))scrollToEl(roll,barH()+6);else scrollTo({top:gateStart(pov)+pov.offsetHeight-pov.querySelector('.povstick').offsetHeight});return}
+ if(t.dataset.stepthru){const pov=t.closest('.pov');const stick=pov.querySelector('.povstick');scrollTo({top:gateStart(pov)+(pov.offsetHeight-stick.offsetHeight),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(t.dataset.tab!=null){const i=+t.dataset.show;S.tabs=S.tabs||{};S.tabs[i]=+t.dataset.tab;const y=scrollY;save();render();scrollTo({top:y});return}
  if(t.classList.contains('tool')&&t.dataset.step!=null){const i=+t.dataset.step,slug=t.dataset.tool;S.steps[i].picked=slug;S.tabs=S.tabs||{};S.tabs[i]=0;S.aiOpen=false;S.open=slug;markSeen(i,slug);save();render();setTimeout(()=>scrollToEl(document.getElementById('show'+i),80),60);return}
  if(t.dataset.tool&&t.closest('#campart')){revisit(t.dataset.tool);return}
@@ -506,9 +506,12 @@ function updateGates(){
   const stick=w.querySelector('.povstick'),stage=w.querySelector('.stage');
   const top=w.getBoundingClientRect().top;
   const range=Math.max(1,w.offsetHeight-stick.offsetHeight);
-  let p=(bh-top)/(range*0.72); p=Math.max(0,Math.min(1,p));
+  let p=(bh-top)/range; p=Math.max(0,Math.min(1,p));
   stage.style.setProperty('--p',p.toFixed(3));
   const hint=stage.querySelector('.hint'); if(hint)hint.classList.toggle('gone',p>0.4);
+  const roll=stage.querySelector('.roll');
+  if(roll){roll.style.setProperty('--fit','1');const avail=stage.clientHeight-16;const need=roll.offsetHeight;roll.style.setProperty('--fit',(need>avail?Math.max(0.6,avail/need):1).toFixed(3));
+   const live=p>0.6;stage.querySelector('.clearing').style.pointerEvents=live?'auto':'none';roll.querySelectorAll('button').forEach(b=>{b.tabIndex=live?0:-1});}
   // tools only become tappable once the gate has parted enough to see them clearly
 
  });
