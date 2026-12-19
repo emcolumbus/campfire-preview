@@ -127,7 +127,7 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
       </div>
     </header>
     <div class="card ask">
-      <div class="tbox"><textarea id="txtB" maxlength="700" placeholder="e.g. My manager keeps changing the ask and I don't know how to push back." aria-label="What’s on your mind?"></textarea><button class="cyc" id="cycB" type="button" title="Another example prompt" aria-label="Show another example prompt">↻</button></div>
+      <div class="tbox"><textarea id="txtB" maxlength="700" placeholder="e.g. I messed up at work and need to apologize without making it worse." aria-label="What’s on your mind?"></textarea><button class="cyc" id="cycB" type="button" title="Another example prompt" aria-label="Show another example prompt">↻</button></div>
       <div class="row"><span id="chipsB"></span><span class="count" id="cntB">0 / 700</span></div>
       <button class="go" id="goB" type="button">Pull the right tools →</button>
     </div>
@@ -240,16 +240,16 @@ function pullTools(forced) {
 }
 $('#goB').addEventListener('click', () => pullTools());
 const PROMPTS_B = [
-  "e.g. My manager keeps changing the ask and I don't know how to push back.",
-  "e.g. I keep applying but I'm not getting callbacks.",
-  "e.g. I missed a deadline I swore I'd hit and my boss went quiet.",
-  "e.g. I'm new on a team where everyone already has their rhythm.",
-  "e.g. A teammate's working style is grating on me and I don't know how to bring it up.",
-  "e.g. I have a phone screen tomorrow and don't want to talk myself out of the role.",
-  "e.g. I'm not sure if this job is a good fit anymore or if I should start looking.",
-  "e.g. Someone gave me advice I didn't ask for and I'm not sure whether to take it.",
-  "e.g. I need to back out of a commitment I shouldn't have made.",
-  "e.g. I'm doing good work, so why am I not getting promoted?"
+  "e.g. I messed up at work and need to apologize without making it worse.",
+  "e.g. I keep applying to jobs and barely getting any callbacks.",
+  "e.g. I have a recruiter phone screen tomorrow and don't want to blow it.",
+  "e.g. I disagree with a teammate's plan and want to say so without starting a fight.",
+  "e.g. I said yes to a side project and now I need to back out cleanly.",
+  "e.g. A teammate's working style is grating on me and I don't know why we clash.",
+  "e.g. I'm starting a new job and want to build credibility and trust early.",
+  "e.g. I'm being pushed toward management, but I'm not sure I even want to manage people.",
+  "e.g. I'm weighing a risky career move and can't tell if the downside is recoverable.",
+  "e.g. Someone gave me advice and I'm not sure whether I should take it."
 ];
 let pIdx = 0;
 $('#cycB').addEventListener('click', () => { pIdx = (pIdx + 1) % PROMPTS_B.length; $('#txtB').placeholder = PROMPTS_B[pIdx]; });
