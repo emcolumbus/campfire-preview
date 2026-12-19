@@ -135,7 +135,6 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
       <div class="lenses" id="lensesB" role="tablist" aria-label="Lens">
         <button type="button" class="lens on" data-lens="career" role="tab" aria-selected="true">Career</button>
         <button type="button" class="lens" data-lens="life" role="tab" aria-selected="false">Life</button>
-        <button type="button" class="lens" data-lens="philosophy" role="tab" aria-selected="false">Philosophy</button>
       </div>
       <div class="card ask">
         <div class="tbox"><textarea id="txtB" maxlength="700" placeholder="e.g. I keep applying to jobs and barely getting any callbacks." aria-label="What’s on your mind?"></textarea><button class="cyc" id="cycB" type="button" title="Another example prompt" aria-label="Show another example prompt">↻</button></div>
@@ -244,16 +243,6 @@ const LENS_CFG = {
       "e.g. I said yes to something I shouldn't have and need to back out cleanly.",
       "e.g. Two people I care about have totally different styles and keep clashing.",
       "e.g. Someone gave me advice and I'm not sure whether to take it."
-    ]
-  },
-  philosophy: {
-    label: "Philosophy",
-    include: new Set(["soft-skills-101","failure-risk","my-perception-is","giving-getting-better-advice","establishing-trust","building-credibility","setting-expectations","small-victories","straight-to-level-100","the-best-systems-get-the-best-jobs-most-of-the-time","fit-check","the-graceful-exit"]),
-    prompts: [
-      "e.g. I'm weighing a risky move and can't tell if the downside is recoverable.",
-      "e.g. How do I state my point of view without starting an argument?",
-      "e.g. What makes a soft skill a real skill you can practice?",
-      "e.g. Why do better systems beat raw talent so often?"
     ]
   }
 };
