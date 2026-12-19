@@ -218,7 +218,7 @@ const CHIPS = {
   'Prepping for an interview': ['first-interview', 'pass-the-screen', 'fit-check'],
 };
 $('#chipsB').innerHTML = Object.keys(CHIPS).map(c => '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + '</button>').join(' ');
-const STOP = new Set('the a an and or but to of in on for with at by from is are was were be been am i me my we our you your it its this that they them their he she what how do does did not no so if as about just really very have has had can could would should will when then there here im ive dont cant up out all any some more most get got'.split(' '));
+const STOP = new Set('the a an and or but to of in on for with at by from is are was were be been am i me my we our you your it its this that they them their he she what how do does did not no so if as about just really very have has had can could would should will when then there here im ive dont cant up out all any some more most get got said need want now into make know tell going thing things way clean cleanly even sure right keep keeps'.split(' '));
 const stem = w => w.replace(/(ing|edly|ed|es|s|ly)$/, '');
 const toks = t => (t.toLowerCase().match(/[a-z0-9']+/g) || []).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
 ESSAYS.forEach(e => { e._title = new Set(toks(e.title)); e._kw = new Set(e.kw.split(/\s+/).filter(Boolean).map(stem)); e._body = {}; toks(e.text).forEach(w => e._body[w] = (e._body[w] || 0) + 1); });
@@ -232,9 +232,10 @@ function pullTools(forced) {
   if (!text && !forced) { $('#txtB').focus(); return; }
   let picks;
   if (forced) picks = forced;
-  else { const r = match(text); picks = r.filter(x => x[0] > 0).slice(0, 3).map(x => x[1]); if (picks.length < 2) picks = r.slice(0, 3).map(x => x[1]); }
-  $('#afterB').innerHTML = '<div class="sec">Tools for this moment</div><div class="tools" id="toolsB">' + picks.map(t => toolCard(t)).join('') + '</div>' +
-    lensPanel('', text, picks);
+  else { const r = match(text); const top = r[0] ? r[0][0] : 0; const floor = Math.max(3, top * 0.45); picks = top >= 3 ? r.filter(x => x[0] >= floor).slice(0, 5).map(x => x[1]) : (top > 0 ? [r[0][1]] : []); }
+  $('#afterB').innerHTML = picks.length
+    ? '<div class="sec">Related Micro-Skills</div><div class="tools" id="toolsB">' + picks.map(t => toolCard(t)).join('') + '</div>' + lensPanel('', text, picks)
+    : '<div class="panel"><p style="margin:0">Nothing in the current 25 essays hits this directly yet—try different words or browse all 25 below.</p></div>';
   $('#afterB').hidden = false;
   $('#afterB').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
