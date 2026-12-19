@@ -82,6 +82,10 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
 .all>summary{cursor:pointer;font-family:var(--ui);font-size:14px;color:var(--ink2)}
 .trailgrp{font-family:var(--hand);font-size:20px;color:var(--mossd);margin:10px 0 4px}
 .note{font-family:var(--ui);font-size:12.5px;color:var(--ink2)}
+.tbox{position:relative}
+.tbox textarea{padding-right:40px}
+.cyc{position:absolute;top:7px;right:7px;width:28px;height:28px;border:1px solid #cdbf9f;border-radius:7px;background:rgba(251,247,238,.92);color:var(--mossd);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.cyc:hover{border-color:var(--moss);background:#fffdf7}
 @media (min-width:900px){.wrap{max-width:720px}h1{font-size:30px}.hero img{width:96px}}
 @media (max-width:420px){h1{font-size:23px}.hero img{width:62px}}
 </style>
@@ -123,7 +127,7 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
       </div>
     </header>
     <div class="card ask">
-      <textarea id="txtB" maxlength="700" placeholder="e.g. My manager keeps changing the ask and I don't know how to push back." aria-label="What’s on your mind?"></textarea>
+      <div class="tbox"><textarea id="txtB" maxlength="700" placeholder="e.g. My manager keeps changing the ask and I don't know how to push back." aria-label="What’s on your mind?"></textarea><button class="cyc" id="cycB" type="button" title="Another example prompt" aria-label="Show another example prompt">↻</button></div>
       <div class="row"><span id="chipsB"></span><span class="count" id="cntB">0 / 700</span></div>
       <button class="go" id="goB" type="button">Pull the right tools →</button>
     </div>
@@ -235,6 +239,20 @@ function pullTools(forced) {
   $('#afterB').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 $('#goB').addEventListener('click', () => pullTools());
+const PROMPTS_B = [
+  "e.g. My manager keeps changing the ask and I don't know how to push back.",
+  "e.g. I keep applying but I'm not getting callbacks.",
+  "e.g. I missed a deadline I swore I'd hit and my boss went quiet.",
+  "e.g. I'm new on a team where everyone already has their rhythm.",
+  "e.g. A teammate's working style is grating on me and I don't know how to bring it up.",
+  "e.g. I have a phone screen tomorrow and don't want to talk myself out of the role.",
+  "e.g. I'm not sure if this job is a good fit anymore or if I should start looking.",
+  "e.g. Someone gave me advice I didn't ask for and I'm not sure whether to take it.",
+  "e.g. I need to back out of a commitment I shouldn't have made.",
+  "e.g. I'm doing good work, so why am I not getting promoted?"
+];
+let pIdx = 0;
+$('#cycB').addEventListener('click', () => { pIdx = (pIdx + 1) % PROMPTS_B.length; $('#txtB').placeholder = PROMPTS_B[pIdx]; });
 $('#chipsB').addEventListener('click', ev => { const b = ev.target.closest('[data-chip]'); if (!b) return; $('#txtB').value = b.dataset.chip; counter($('#txtB'), $('#cntB')); pullTools(CHIPS[b.dataset.chip]); });
 $('#txtB').addEventListener('input', () => counter($('#txtB'), $('#cntB')));
 $('#txtB').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) pullTools(); });
