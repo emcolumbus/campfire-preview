@@ -76,6 +76,9 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
 .checks li:last-child{border-bottom:none}
 .checks b{display:block;font-size:15.5px}
 .checks q{font-style:italic;color:var(--ink2)}
+.ownai{margin:18px 0 0;font-size:13px;color:var(--ink2);text-align:right}
+.copyprompt{border:none;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.copyprompt:hover{color:var(--ink)}
 .launch{margin-top:10px;padding-top:9px;border-top:1.5px dashed #cdbf9f}
 .launch p{margin:0 0 6px;font-size:14.5px;color:var(--ink2)}
 .btns{display:flex;gap:7px;flex-wrap:wrap}
@@ -200,6 +203,27 @@ function aiLinks(p) {
     '<a class="btn" data-ai="chatgpt" target="_blank" rel="noopener" href="https://chatgpt.com/?q=' + q + '">ChatGPT ↗</a>' +
     '<a class="btn" data-ai="claude" target="_blank" rel="noopener" href="https://claude.ai/new?q=' + q + '">Claude ↗</a></div>';
 }
+const OWN_PROMPTS = {};
+let ownSeq = 0;
+function ownAiLine(p) {
+  const id = 'own' + (++ownSeq);
+  OWN_PROMPTS[id] = p;
+  return '<p class="ownai">Prefer to keep going in your own AI? <button type="button" class="copyprompt" data-own="' + id + '">Copy prompt</button></p>';
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('.copyprompt'); if (!b) return;
+  const ok = await copyText(OWN_PROMPTS[b.dataset.own] || '');
+  b.textContent = ok ? 'Copied' : 'Couldn’t copy';
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy prompt'; }, 2000);
+});
 function lensPanel(situation, text, slugs) {
   const p = promptFor(situation, text, slugs);
   return '<div class="panel" id="lens">' +
@@ -207,7 +231,7 @@ function lensPanel(situation, text, slugs) {
     (text ? '<div class="said">' + esc(text) + '</div>' : '') +
     '<p style="margin:.3em 0">Here are the checkpoints from each tool to hold your next move up against:</p>' +
     '<ul class="checks">' + slugs.map(s => { const e = bySlug[s]; return '<li><b>' + esc(e.title) + '</b><q>' + esc(e.check) + '</q></li>'; }).join('') + '</ul>' +
-    '<div class="launch"><p>Want to talk it through? Take your words and these tools into the AI you already use:</p>' + aiLinks(p) + '</div></div>';
+    '</div>';
 }
 function counter(t, c) { const n = t.value.length; c.textContent = n + ' / 700'; c.classList.toggle('full', n >= 700); }
 
@@ -231,7 +255,8 @@ $('#goA').addEventListener('click', () => {
   $('#afterA').innerHTML = lensPanel(s.situation, text, s.tools) +
     '<div class="paid" id="paid"><p class="invite">Next time work gets messy, keep Campfire open <button class="btn quiet" type="button" id="keepOpen">Keep it open →</button></p><p class="note" id="keepNote" hidden>It’s here whenever you need it.</p></div>' +
     '<div class="next"><div class="sec">What usually comes next</div><div class="tools">' + s.next.map(t => toolCard(t)).join('') + '</div>' +
-    '<div class="foot"><button class="chip" type="button" id="copyLink">Copy link for a friend</button><span class="copied" id="copied"></span><a href="../prototype/">Explore all ' + ESSAYS.length + ' Campfire tools →</a></div></div>';
+    '<div class="foot"><button class="chip" type="button" id="copyLink">Copy link for a friend</button><span class="copied" id="copied"></span><a href="../prototype/">Explore all ' + ESSAYS.length + ' Campfire tools →</a></div></div>' +
+    ownAiLine(promptFor(s.situation, text, s.tools));
   $('#afterA').hidden = false;
   $('#keepOpen').addEventListener('click', () => { $('#keepNote').hidden = false; });
   $('#copyLink').addEventListener('click', async () => {
@@ -282,6 +307,7 @@ function pullTools(forcedLens) {
   $("#afterB").innerHTML = picks.length
     ? '<div class="secrow"><div class="sec">What applies here</div>' + flipHtml + '</div><div class="tools" id="toolsB">' + picks.map(t => toolCard(t)).join("") + "</div>" + lensPanel("Lens: " + label, text, picks)
     : '<div class="secrow"><div class="sec">What applies here</div>' + flipHtml + '</div><div class="panel"><p style="margin:0">Nothing in the current 25 essays hits this directly yet—try different words, switch lens, or browse all 25 below.</p></div>';
+  if (picks.length) $("#afterB").innerHTML += ownAiLine(promptFor("Lens: " + label, text, picks));
   $("#afterB").hidden = false;
   $("#flipLens").addEventListener("click", () => pullTools(other));
   if (!forcedLens) $("#afterB").scrollIntoView({ behavior: "smooth", block: "start" });
