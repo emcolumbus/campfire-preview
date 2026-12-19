@@ -86,6 +86,11 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
 .tbox textarea{padding-right:40px}
 .cyc{position:absolute;top:7px;right:7px;width:28px;height:28px;border:1px solid #cdbf9f;border-radius:7px;background:rgba(251,247,238,.92);color:var(--mossd);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .cyc:hover{border-color:var(--moss);background:#fffdf7}
+.bgrid{position:relative}
+.lenses{display:flex;gap:6px;margin:0 0 8px}
+.lens{border:1.5px solid #cdbf9f;border-radius:8px;background:rgba(255,253,247,.72);color:var(--ink2);font-family:var(--ui);font-size:13px;padding:5px 12px;cursor:pointer;text-align:left}
+.lens.on{border-color:var(--moss);background:#fffdf7;color:var(--mossd);font-weight:600}
+@media (min-width:980px){.lenses{position:absolute;left:calc(100% + 18px);top:0;flex-direction:column;margin:0;width:128px}.lens{border-left:3.5px solid #cdbf9f;border-radius:0 9px 9px 0;padding:8px 12px;font-size:14px}.lens.on{border-left-color:var(--moss);background:#fffdf7}}
 @media (min-width:900px){.wrap{max-width:720px}h1{font-size:30px}.hero img{width:96px}}
 @media (max-width:420px){h1{font-size:23px}.hero img{width:62px}}
 </style>
@@ -126,10 +131,17 @@ textarea:focus{outline:2px solid var(--moss);outline-offset:1px}
         <p class="frame">(Soft skills, deconstructed)</p>
       </div>
     </header>
-    <div class="card ask">
-      <div class="tbox"><textarea id="txtB" maxlength="700" placeholder="e.g. I messed up at work and need to apologize without making it worse." aria-label="What’s on your mind?"></textarea><button class="cyc" id="cycB" type="button" title="Another example prompt" aria-label="Show another example prompt">↻</button></div>
-      <div class="row"><span id="chipsB"></span><span class="count" id="cntB">0 / 700</span></div>
-      <button class="go" id="goB" type="button">Pull the right tools →</button>
+    <div class="bgrid">
+      <div class="lenses" id="lensesB" role="tablist" aria-label="Lens">
+        <button type="button" class="lens on" data-lens="career" role="tab" aria-selected="true">Career</button>
+        <button type="button" class="lens" data-lens="life" role="tab" aria-selected="false">Life</button>
+        <button type="button" class="lens" data-lens="philosophy" role="tab" aria-selected="false">Philosophy</button>
+      </div>
+      <div class="card ask">
+        <div class="tbox"><textarea id="txtB" maxlength="700" placeholder="e.g. I keep applying to jobs and barely getting any callbacks." aria-label="What’s on your mind?"></textarea><button class="cyc" id="cycB" type="button" title="Another example prompt" aria-label="Show another example prompt">↻</button></div>
+        <div class="row"><span></span><span class="count" id="cntB">0 / 700</span></div>
+        <button class="go" id="goB" type="button">Pull the right tools →</button>
+      </div>
     </div>
     <div id="afterB" hidden></div>
     <details class="all" id="allDrawer">
@@ -212,56 +224,78 @@ $('#goA').addEventListener('click', () => {
 });
 
 /* ---------- Mode B ---------- */
-const CHIPS = {
-  'Tough 1:1 tomorrow': ['apologies-that-land', 'setting-expectations', 'my-perception-is'],
-  'Deciding whether to stay': ['fit-check', 'the-graceful-exit', 'match-quality'],
-  'Prepping for an interview': ['first-interview', 'pass-the-screen', 'fit-check'],
+const LENS_CFG = {
+  career: {
+    label: "Career",
+    exclude: new Set(),
+    prompts: [
+      "e.g. I keep applying to jobs and barely getting any callbacks.",
+      "e.g. I have a recruiter phone screen tomorrow and don't want to blow it.",
+      "e.g. I'm starting a new job and want to build credibility and trust early.",
+      "e.g. I'm being pushed toward management, but I'm not sure I even want to manage people.",
+      "e.g. I messed up at work and need to apologize without making it worse."
+    ]
+  },
+  life: {
+    label: "Life",
+    exclude: new Set(["better-ways-to-apply","first-interview","first-step","get-shortlisted","pass-the-screen","start-a-new-job-and-thrive","leaders-and-managers","match-quality","the-five-levels"]),
+    prompts: [
+      "e.g. I messed up and need to give an apology that lands.",
+      "e.g. I said yes to something I shouldn't have and need to back out cleanly.",
+      "e.g. Two people I care about have totally different styles and keep clashing.",
+      "e.g. Someone gave me advice and I'm not sure whether to take it."
+    ]
+  },
+  philosophy: {
+    label: "Philosophy",
+    include: new Set(["soft-skills-101","failure-risk","my-perception-is","giving-getting-better-advice","establishing-trust","building-credibility","setting-expectations","small-victories","straight-to-level-100","the-best-systems-get-the-best-jobs-most-of-the-time","fit-check","the-graceful-exit"]),
+    prompts: [
+      "e.g. I'm weighing a risky move and can't tell if the downside is recoverable.",
+      "e.g. How do I state my point of view without starting an argument?",
+      "e.g. What makes a soft skill a real skill you can practice?",
+      "e.g. Why do better systems beat raw talent so often?"
+    ]
+  }
 };
-$('#chipsB').innerHTML = Object.keys(CHIPS).map(c => '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + '</button>').join(' ');
-const STOP = new Set('the a an and or but to of in on for with at by from is are was were be been am i me my we our you your it its this that they them their he she what how do does did not no so if as about just really very have has had can could would should will when then there here im ive dont cant up out all any some more most get got said need want now into make know tell going thing things way clean cleanly even sure right keep keeps'.split(' '));
-const stem = w => w.replace(/(ing|edly|ed|es|s|ly)$/, '');
+let lensB = "career", pIdx = 0;
+const STOP = new Set("the a an and or but to of in on for with at by from is are was were be been am i me my we our you your it its this that they them their he she what how do does did not no so if as about just really very have has had can could would should will when then there here im ive dont cant up out all any some more most get got said need want now into make know tell going thing things way clean cleanly even sure right keep keeps".split(" "));
+const stem = w => w.replace(/(ing|edly|ed|es|s|ly)$/, "");
 const toks = t => (t.toLowerCase().match(/[a-z0-9']+/g) || []).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
 ESSAYS.forEach(e => { e._title = new Set(toks(e.title)); e._kw = new Set(e.kw.split(/\s+/).filter(Boolean).map(stem)); e._body = {}; toks(e.text).forEach(w => e._body[w] = (e._body[w] || 0) + 1); });
+function syncCyc() { $("#cycB").hidden = $("#txtB").value.length > 0; }
+function setLens(l) {
+  lensB = LENS_CFG[l] ? l : "career"; pIdx = 0;
+  document.querySelectorAll("#lensesB .lens").forEach(b => { const on = b.dataset.lens === lensB; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  $("#txtB").placeholder = LENS_CFG[lensB].prompts[0];
+  if ($("#txtB").value.trim() && !$("#afterB").hidden) pullTools();
+}
 function match(text) {
-  const q = [...new Set(toks(text))];
-  return ESSAYS.map(e => { let sc = 0; q.forEach(w => { if (e._title.has(w)) sc += 4; if (e._kw.has(w)) sc += 3; if (e._body[w]) sc += Math.min(e._body[w], 3); }); return [sc, e.slug]; })
+  const q = [...new Set(toks(text))], cfg = LENS_CFG[lensB];
+  const pool = ESSAYS.filter(e => cfg.include ? cfg.include.has(e.slug) : !cfg.exclude.has(e.slug));
+  return pool.map(e => { let sc = 0; q.forEach(w => { if (e._title.has(w)) sc += 4; if (e._kw.has(w)) sc += 3; if (e._body[w]) sc += Math.min(e._body[w], 3); }); return [sc, e.slug]; })
     .sort((a, b) => b[0] - a[0]);
 }
-function pullTools(forced) {
-  const text = $('#txtB').value.trim().slice(0, 700);
-  if (!text && !forced) { $('#txtB').focus(); return; }
-  let picks;
-  if (forced) picks = forced;
-  else { const r = match(text); const top = r[0] ? r[0][0] : 0; const floor = Math.max(3, top * 0.45); picks = top >= 3 ? r.filter(x => x[0] >= floor).slice(0, 5).map(x => x[1]) : (top > 0 ? [r[0][1]] : []); }
-  $('#afterB').innerHTML = picks.length
-    ? '<div class="sec">Related Micro-Skills</div><div class="tools" id="toolsB">' + picks.map(t => toolCard(t)).join('') + '</div>' + lensPanel('', text, picks)
-    : '<div class="panel"><p style="margin:0">Nothing in the current 25 essays hits this directly yet—try different words or browse all 25 below.</p></div>';
-  $('#afterB').hidden = false;
-  $('#afterB').scrollIntoView({ behavior: 'smooth', block: 'start' });
+function pullTools() {
+  const text = $("#txtB").value.trim().slice(0, 700);
+  if (!text) { $("#txtB").focus(); return; }
+  const r = match(text), top = r[0] ? r[0][0] : 0, floor = Math.max(3, top * 0.45);
+  const picks = top >= 3 ? r.filter(x => x[0] >= floor).slice(0, 5).map(x => x[1]) : (top > 0 ? [r[0][1]] : []);
+  $("#afterB").innerHTML = picks.length
+    ? '<div class="sec">Related Micro-Skills</div><div class="tools" id="toolsB">' + picks.map(t => toolCard(t)).join("") + "</div>" + lensPanel("Lens: " + LENS_CFG[lensB].label, text, picks)
+    : '<div class="panel"><p style="margin:0">Nothing in the current 25 essays hits this directly yet—try different words, switch lens, or browse all 25 below.</p></div>';
+  $("#afterB").hidden = false;
+  $("#afterB").scrollIntoView({ behavior: "smooth", block: "start" });
 }
-$('#goB').addEventListener('click', () => pullTools());
-const PROMPTS_B = [
-  "e.g. I messed up at work and need to apologize without making it worse.",
-  "e.g. I keep applying to jobs and barely getting any callbacks.",
-  "e.g. I have a recruiter phone screen tomorrow and don't want to blow it.",
-  "e.g. I disagree with a teammate's plan and want to say so without starting a fight.",
-  "e.g. I said yes to a side project and now I need to back out cleanly.",
-  "e.g. A teammate's working style is grating on me and I don't know why we clash.",
-  "e.g. I'm starting a new job and want to build credibility and trust early.",
-  "e.g. I'm being pushed toward management, but I'm not sure I even want to manage people.",
-  "e.g. I'm weighing a risky career move and can't tell if the downside is recoverable.",
-  "e.g. Someone gave me advice and I'm not sure whether I should take it."
-];
-let pIdx = 0;
-$('#cycB').addEventListener('click', () => { pIdx = (pIdx + 1) % PROMPTS_B.length; $('#txtB').placeholder = PROMPTS_B[pIdx]; });
-$('#chipsB').addEventListener('click', ev => { const b = ev.target.closest('[data-chip]'); if (!b) return; $('#txtB').value = b.dataset.chip; counter($('#txtB'), $('#cntB')); pullTools(CHIPS[b.dataset.chip]); });
-$('#txtB').addEventListener('input', () => counter($('#txtB'), $('#cntB')));
-$('#txtB').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) pullTools(); });
+$("#goB").addEventListener("click", () => pullTools());
+$("#lensesB").addEventListener("click", ev => { const b = ev.target.closest("[data-lens]"); if (b) setLens(b.dataset.lens); });
+$("#cycB").addEventListener("click", () => { const list = LENS_CFG[lensB].prompts; pIdx = (pIdx + 1) % list.length; $("#txtB").placeholder = list[pIdx]; });
+$("#txtB").addEventListener("input", () => { counter($("#txtB"), $("#cntB")); syncCyc(); });
+$("#txtB").addEventListener("keydown", ev => { if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) pullTools(); });
 (function () {
   const groups = {};
-  ESSAYS.forEach(e => { const g = (e.trail.split(';')[0] || 'Other').replace(/\s*\(side trail\)/, '').trim(); (groups[g] = groups[g] || []).push(e.slug); });
-  $('#allList').innerHTML = Object.entries(groups).map(([g, sl]) => '<div class="trailgrp">' + esc(g) + '</div><div class="tools">' + sl.map(s => toolCard(s)).join('') + '</div>').join('');
-  $('#allCount').textContent = ESSAYS.length + ' Campfire essays · grows as new ones land';
+  ESSAYS.forEach(e => { const g = (e.trail.split(";")[0] || "Other").replace(/\s*\(side trail\)/, "").trim(); (groups[g] = groups[g] || []).push(e.slug); });
+  $("#allList").innerHTML = Object.entries(groups).map(([g, sl]) => '<div class="trailgrp">' + esc(g) + '</div><div class="tools">' + sl.map(s => toolCard(s)).join("") + "</div>").join("");
+  $("#allCount").textContent = ESSAYS.length + " Campfire essays · grows as new ones land";
 })();
 
 /* ---------- mode switch ---------- */
